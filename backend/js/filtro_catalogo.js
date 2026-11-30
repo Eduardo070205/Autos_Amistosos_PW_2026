@@ -16,7 +16,7 @@ function iniciarFiltroCatalogo({fields, predefinedOptions, rowsId, dataKey, empt
     const filterFields = [['todos', 'Todos los campos', 'text'], ...fields];
     filterFields.forEach(([key, label]) => by.add(new Option(label, key)));
 
-    // Mostrar u ocultar filas ya creadas por PHP; no enviar consultas ni cambiar MySQL.
+    // Filtrar las filas existentes mientras los scripts de cada catalogo consultan la API.
     function render() {
         const control = u('#filter-value').first();
         const query = control.value.trim();

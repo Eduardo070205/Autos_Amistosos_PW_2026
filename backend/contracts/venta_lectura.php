@@ -12,4 +12,10 @@ interface VentaLectura
         string $criterio,
         string $valor
     ): array;
+
+    public function consultarVentasFiltro(
+        string $texto,
+        ?string $desde,
+        ?string $hasta
+    ): array;
 }

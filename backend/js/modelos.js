@@ -83,3 +83,100 @@ entries.forEach(({element, data: row}) => {
         detailsDialog.showModal();
     });
 });
+
+// Request filtered model rows from the API and apply the result to the table.
+const filtroCampoModelo = document.getElementById('buscar-por');
+const filtroValorModelo = document.getElementById('filter-container');
+const estadoResultadosModelo = document.getElementById('results');
+const filaSinModelos = document.getElementById('empty-models');
+const criteriosFiltroModelo = new Map([
+    ['todos', 'todos'],
+    [fields[0][0], 'nombre_modelo'],
+    [fields[1][0], 'fabricante'],
+    [fields[2][0], 'anio'],
+    [fields[3][0], 'color'],
+    [fields[4][0], 'pais'],
+    [fields[5][0], 'cilindros'],
+    [fields[6][0], 'puertas'],
+    [fields[7][0], 'pasajeros'],
+    [fields[8][0], 'peso'],
+    [fields[9][0], 'id']
+]);
+let solicitudFiltroActual = 0;
+let temporizadorFiltroTexto;
+
+async function consultarFiltroModelo(criterio, valor) {
+    const solicitud = ++solicitudFiltroActual;
+    estadoResultadosModelo.textContent = 'Consultando modelos...';
+
+    try {
+        const parametros = new URLSearchParams({criterio, valor});
+        const respuesta = await fetch(`../../backend/controllers/modelos_api.php?${parametros}`);
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(resultado.mensaje || 'No se pudieron consultar los modelos.');
+        }
+        if (!Array.isArray(resultado.datos)) {
+            throw new Error('La respuesta del servidor no tiene el formato esperado.');
+        }
+        if (solicitud !== solicitudFiltroActual) return;
+
+        const idsEncontrados = new Set(resultado.datos.map(modelo => String(modelo.ID_Modelo)));
+        let visibles = 0;
+        entries.forEach(({element, data}) => {
+            element.hidden = !idsEncontrados.has(String(data.ID_Modelo));
+            if (!element.hidden) visibles++;
+        });
+
+        filaSinModelos.hidden = visibles > 0;
+        filaSinModelos.firstElementChild.textContent = entries.length
+            ? 'No hay coincidencias.'
+            : 'No hay modelos registrados.';
+        estadoResultadosModelo.textContent = `${visibles} de ${entries.length} modelos`;
+    } catch (error) {
+        if (solicitud === solicitudFiltroActual) {
+            estadoResultadosModelo.textContent = error.message;
+        }
+    }
+}
+
+// Text searches wait briefly so typing sends one request after the pause.
+filtroValorModelo.addEventListener('input', event => {
+    ++solicitudFiltroActual;
+    clearTimeout(temporizadorFiltroTexto);
+
+    const campo = filtroCampoModelo.value;
+    const modo = campo === 'todos' ? 'text' : fields.find(([key]) => key === campo)?.[2];
+    if (modo !== 'text') return;
+
+    const valor = event.target.value.trim();
+    if (!valor) return;
+    temporizadorFiltroTexto = setTimeout(() => {
+        consultarFiltroModelo(criteriosFiltroModelo.get(campo), valor);
+    }, 300);
+});
+
+// Select and numeric range filters request results as soon as a value is chosen.
+filtroValorModelo.addEventListener('change', event => {
+    const campo = filtroCampoModelo.value;
+    const modo = fields.find(([key]) => key === campo)?.[2];
+    if (modo === 'text' || campo === 'todos') return;
+
+    ++solicitudFiltroActual;
+    clearTimeout(temporizadorFiltroTexto);
+    const valor = event.target.value;
+    if (!valor) return;
+
+    consultarFiltroModelo(criteriosFiltroModelo.get(campo), valor);
+});
+
+// Changing the field or clearing the filter cancels pending text searches.
+filtroCampoModelo.addEventListener('change', () => {
+    ++solicitudFiltroActual;
+    clearTimeout(temporizadorFiltroTexto);
+});
+document.getElementById('clear-filter').addEventListener('click', () => {
+    ++solicitudFiltroActual;
+    clearTimeout(temporizadorFiltroTexto);
+});

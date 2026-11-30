@@ -124,12 +124,35 @@ class ModeloDAO implements ModeloEscritura, ModeloLectura
             'pais' => 'Pais_Fabricacion',
         ];
 
+        if ($criterio === 'todos') {
+            $columnas = implode(', ', array_values($campos));
+            $sql = "SELECT * FROM modelos WHERE LOCATE(?, CONCAT_WS(' ', $columnas)) > 0 ORDER BY ID_Modelo DESC";
+            $stmt = $this->conexion->prepare($sql);
+            $stmt->execute([$valor]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
         if (!isset($campos[$criterio])) {
             throw new InvalidArgumentException('Criterio de búsqueda no permitido.');
         }
 
         $campo = $campos[$criterio];
-        $condicion = $criterio === 'nombre_modelo' ? "LOCATE(?, $campo) > 0" : "$campo = ?";
+        $rangos = ['id', 'anio', 'cilindros', 'puertas', 'peso', 'pasajeros'];
+        if (in_array($criterio, $rangos, true) && str_contains($valor, ':')) {
+            $limites = explode(':', $valor);
+            if (count($limites) !== 2 || !is_numeric($limites[0]) || !is_numeric($limites[1])
+                || (float) $limites[0] > (float) $limites[1]) {
+                throw new InvalidArgumentException('Rango de búsqueda no válido.');
+            }
+
+            $sql = "SELECT * FROM modelos WHERE $campo BETWEEN ? AND ? ORDER BY ID_Modelo DESC";
+            $stmt = $this->conexion->prepare($sql);
+            $stmt->execute([$limites[0], $limites[1]]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        $textuales = ['nombre_modelo', 'fabricante', 'color', 'pais'];
+        $condicion = in_array($criterio, $textuales, true) ? "LOCATE(?, $campo) > 0" : "$campo = ?";
         $sql = "SELECT * FROM modelos WHERE $condicion ORDER BY ID_Modelo DESC";
         $stmt = $this->conexion->prepare($sql);
         $stmt->execute([$valor]);

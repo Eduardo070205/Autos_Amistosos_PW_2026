@@ -153,3 +153,29 @@ function requerirActorApi(PDO $pdo, array $roles): string
 
     return $id;
 }
+
+/** Valida la cookie HttpOnly de la sesion web para endpoints de solo lectura. */
+function requerirActorCookieApi(PDO $pdo, array $roles): string
+{
+    $token = $_COOKIE['autos_access_token'] ?? null;
+    if (!is_string($token) || $token === '') {
+        throw new ErrorApi(401, 'Inicia sesiÃ³n para continuar.');
+    }
+
+    try {
+        $id = obtenerIdDesdeJwt($token);
+    } catch (RuntimeException $e) {
+        throw new ErrorApi(500, $e->getMessage());
+    }
+
+    if ($id === null) {
+        throw new ErrorApi(401, 'Token invÃ¡lido o vencido.');
+    }
+
+    $rol = (new UsuarioDAO($pdo))->consultarRolUsuario($id);
+    if (!in_array($rol, $roles, true)) {
+        throw new ErrorApi(403, 'No tienes permisos para esta operaciÃ³n.');
+    }
+
+    return $id;
+}

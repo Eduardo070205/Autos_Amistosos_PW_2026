@@ -26,11 +26,50 @@ ejecutarApi(static function (string $metodo): array {
     }
 
     $pdo = require __DIR__ . '/../config/database/conexion_bd.php';
-    requerirActorApi($pdo, ['Administrador', 'Empleado']);
+    if ($metodo === 'GET') {
+        $encabezados = array_change_key_case(getallheaders(), CASE_LOWER);
+        $hayAutorizacion = isset($_SERVER['HTTP_AUTHORIZATION']) || isset($encabezados['authorization']);
+        if ($hayAutorizacion) {
+            requerirActorApi($pdo, ['Administrador', 'Empleado']);
+        } else {
+            requerirActorCookieApi($pdo, ['Administrador', 'Empleado']);
+        }
+    } else {
+        requerirActorApi($pdo, ['Administrador', 'Empleado']);
+    }
     $dao = new VentaDAO($pdo);
     $servicio = new VentaServicio($dao);
     if ($metodo === 'GET') {
-        $resultado = $id === null ? $dao->consultarVentas() : $dao->consultarVentaID($id);
+        $texto = $_GET['q'] ?? '';
+        $desde = $_GET['desde'] ?? '';
+        $hasta = $_GET['hasta'] ?? '';
+        if (!is_string($texto) || !is_string($desde) || !is_string($hasta)) {
+            throw new ErrorApi(400, 'Los filtros de búsqueda no son válidos.');
+        }
+        $texto = trim($texto);
+        $desde = $desde === '' ? null : $desde;
+        $hasta = $hasta === '' ? null : $hasta;
+        if (strlen($texto) > 200) {
+            throw new ErrorApi(400, 'El texto de búsqueda es demasiado largo.');
+        }
+
+        $fechaValida = static function (?string $fecha): bool {
+            if ($fecha === null || preg_match('/\A\d{4}-\d{2}-\d{2}\z/', $fecha) !== 1) {
+                return $fecha === null;
+            }
+            [$anio, $mes, $dia] = array_map('intval', explode('-', $fecha));
+            return checkdate($mes, $dia, $anio);
+        };
+        if (!$fechaValida($desde) || !$fechaValida($hasta) || ($desde !== null && $hasta !== null && $desde > $hasta)) {
+            throw new ErrorApi(400, 'El rango de fechas no es válido.');
+        }
+        if ($id !== null && ($texto !== '' || $desde !== null || $hasta !== null)) {
+            throw new ErrorApi(400, 'Consulta una venta por ID o utiliza filtros, no ambos.');
+        }
+
+        $resultado = $id !== null
+            ? $dao->consultarVentaID($id)
+            : $dao->consultarVentasFiltro($texto, $desde, $hasta);
         if ($resultado === false) {
             throw new ErrorApi(404, 'La venta no existe.');
         }

@@ -11,6 +11,7 @@ const sinResultados = document.getElementById('ventas-sin-resultados');
 const normalizarBusquedaVenta = texto => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
 const filasVentas = Array.from(document.querySelectorAll('#filas-ventas [data-fecha-venta]'), fila => ({
     fila,
+    id: fila.cells[0].textContent.trim(),
     fecha: fila.dataset.fechaVenta,
     campos: Array.from(fila.querySelectorAll('[data-busqueda]'), campo => normalizarBusquedaVenta(campo.textContent))
 }));
@@ -40,12 +41,72 @@ function filtrarVentas() {
         : `${coincidencias} de ${filasVentas.length} ventas`;
 }
 
+let solicitudVentasActual = 0;
+let temporizadorBusquedaVenta;
+
+async function consultarVentasAjax() {
+    const solicitud = ++solicitudVentasActual;
+    const desde = ventaDesde.value;
+    const hasta = ventaHasta.value;
+    if (desde && hasta && desde > hasta) return;
+
+    resultadosVentas.textContent = 'Consultando ventas...';
+    const parametros = new URLSearchParams();
+    const texto = buscarVenta.value.trim();
+    if (texto) parametros.set('q', texto);
+    if (desde) parametros.set('desde', desde);
+    if (hasta) parametros.set('hasta', hasta);
+
+    try {
+        const respuesta = await fetch(`../../backend/controllers/ventas_api.php?${parametros}`, {
+            credentials: 'same-origin'
+        });
+        const resultado = await respuesta.json();
+        if (!respuesta.ok) {
+            throw new Error(resultado.error || 'No se pudieron consultar las ventas.');
+        }
+        if (!Array.isArray(resultado.datos)) {
+            throw new Error('La respuesta del servidor no tiene el formato esperado.');
+        }
+        if (solicitud !== solicitudVentasActual) return;
+
+        const idsEncontrados = new Set(resultado.datos.map(venta => String(venta.ID_Venta)));
+        let visibles = 0;
+        filasVentas.forEach(({fila, id}) => {
+            fila.hidden = !idsEncontrados.has(id);
+            if (!fila.hidden) visibles++;
+        });
+        sinResultados.hidden = visibles > 0;
+        sinResultados.firstElementChild.textContent = filasVentas.length
+            ? 'No hay ventas que coincidan con los filtros.'
+            : 'Aun no hay ventas registradas.';
+        resultadosVentas.textContent = `${visibles} de ${filasVentas.length} ventas`;
+    } catch (error) {
+        if (solicitud === solicitudVentasActual) {
+            resultadosVentas.textContent = error.message;
+        }
+    }
+}
+
 if (!buscarVenta.disabled) {
     const filtrosVentas = [buscarVenta, ventaDesde, ventaHasta];
     for (const filtro of filtrosVentas) filtro.addEventListener('input', filtrarVentas);
+
+    buscarVenta.addEventListener('input', () => {
+        ++solicitudVentasActual;
+        clearTimeout(temporizadorBusquedaVenta);
+        temporizadorBusquedaVenta = setTimeout(consultarVentasAjax, 300);
+    });
+    for (const filtroFecha of [ventaDesde, ventaHasta]) {
+        filtroFecha.addEventListener('change', consultarVentasAjax);
+    }
+
     document.getElementById('limpiar-ventas').addEventListener('click', () => {
         for (const filtro of filtrosVentas) filtro.value = '';
         filtrarVentas();
+        ++solicitudVentasActual;
+        clearTimeout(temporizadorBusquedaVenta);
+        consultarVentasAjax();
         buscarVenta.focus();
     });
     filtrarVentas();

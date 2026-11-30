@@ -50,3 +50,99 @@ vehicleEntries.forEach(({element, data}) => {
         vehicleDialog.showModal();
     });
 });
+
+// Request filtered vehicle rows from the API and apply them to the table.
+const filtroCampoVehiculo = document.getElementById('buscar-por');
+const filtroValorVehiculo = document.getElementById('filter-container');
+const estadoResultadosVehiculo = document.getElementById('results');
+const filaSinVehiculos = document.getElementById('empty-vehicles');
+const criteriosFiltroVehiculo = new Map([
+    ['todos', 'todos'],
+    [vehicleFields[0][0], 'id_vehiculo'],
+    [vehicleFields[1][0], 'numero_serie'],
+    [vehicleFields[2][0], 'id_modelo'],
+    [vehicleFields[3][0], 'fecha_fabricacion'],
+    [vehicleFields[4][0], 'precio'],
+    [vehicleFields[5][0], 'kilometraje'],
+    [vehicleFields[6][0], 'fecha_entrada'],
+    [vehicleFields[7][0], 'tipo'],
+    [vehicleFields[8][0], 'estado']
+]);
+let solicitudFiltroVehiculo = 0;
+let temporizadorFiltroVehiculo;
+
+async function consultarFiltroVehiculo(criterio, valor) {
+    const solicitud = ++solicitudFiltroVehiculo;
+    estadoResultadosVehiculo.textContent = 'Consultando vehiculos...';
+
+    try {
+        const parametros = new URLSearchParams({criterio, valor});
+        const respuesta = await fetch(`../../backend/controllers/vehiculos_api.php?${parametros}`);
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(resultado.error || 'No se pudieron consultar los vehiculos.');
+        }
+        if (!Array.isArray(resultado.datos)) {
+            throw new Error('La respuesta del servidor no tiene el formato esperado.');
+        }
+        if (solicitud !== solicitudFiltroVehiculo) return;
+
+        const idsEncontrados = new Set(resultado.datos.map(vehiculo => String(vehiculo.ID_Vehiculo)));
+        let visibles = 0;
+        vehicleEntries.forEach(({element, data}) => {
+            element.hidden = !idsEncontrados.has(String(data.ID_Vehiculo));
+            if (!element.hidden) visibles++;
+        });
+
+        filaSinVehiculos.hidden = visibles > 0;
+        filaSinVehiculos.firstElementChild.textContent = vehicleEntries.length
+            ? 'No hay coincidencias.'
+            : 'Aun no hay vehiculos para mostrar.';
+        estadoResultadosVehiculo.textContent = `${visibles} de ${vehicleEntries.length} vehiculos`;
+    } catch (error) {
+        if (solicitud === solicitudFiltroVehiculo) {
+            estadoResultadosVehiculo.textContent = error.message;
+        }
+    }
+}
+
+// Text searches wait briefly so typing sends one request after the pause.
+filtroValorVehiculo.addEventListener('input', event => {
+    ++solicitudFiltroVehiculo;
+    clearTimeout(temporizadorFiltroVehiculo);
+
+    const campo = filtroCampoVehiculo.value;
+    const modo = campo === 'todos' ? 'text' : vehicleFields.find(([key]) => key === campo)?.[2];
+    if (modo !== 'text') return;
+
+    const valor = event.target.value.trim();
+    if (!valor) return;
+    temporizadorFiltroVehiculo = setTimeout(() => {
+        consultarFiltroVehiculo(criteriosFiltroVehiculo.get(campo), valor);
+    }, 300);
+});
+
+// Select and numeric range filters request results as soon as a value is chosen.
+filtroValorVehiculo.addEventListener('change', event => {
+    const campo = filtroCampoVehiculo.value;
+    const modo = vehicleFields.find(([key]) => key === campo)?.[2];
+    if (modo === 'text' || campo === 'todos') return;
+
+    ++solicitudFiltroVehiculo;
+    clearTimeout(temporizadorFiltroVehiculo);
+    const valor = event.target.value;
+    if (!valor) return;
+
+    consultarFiltroVehiculo(criteriosFiltroVehiculo.get(campo), valor);
+});
+
+// Changing the field or clearing the filter cancels pending text searches.
+filtroCampoVehiculo.addEventListener('change', () => {
+    ++solicitudFiltroVehiculo;
+    clearTimeout(temporizadorFiltroVehiculo);
+});
+document.getElementById('clear-filter').addEventListener('click', () => {
+    ++solicitudFiltroVehiculo;
+    clearTimeout(temporizadorFiltroVehiculo);
+});

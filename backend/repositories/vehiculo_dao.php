@@ -114,15 +114,47 @@ class VehiculoDAO implements VehiculoEscritura, VehiculoLectura
 
     public function consultarVehiculosBusqueda(string $criterio, string $valor): array
     {
-        // Validar el criterio para evitar inyecciones SQL.
-        $columnasValidas = ['Numero_Serie', 'ID_Modelo', 'Tipo', 'Estado'];
-        if (!in_array($criterio, $columnasValidas, true)) {
-            throw new InvalidArgumentException('Criterio de búsqueda inválido.');
+        $columnas = [
+            'id_vehiculo' => 'ID_Vehiculo',
+            'numero_serie' => 'Numero_Serie',
+            'id_modelo' => 'ID_Modelo',
+            'fecha_fabricacion' => 'Fecha_Fabricacion',
+            'precio' => 'Precio',
+            'kilometraje' => 'Kilometraje',
+            'fecha_entrada' => 'Fecha_Entrada',
+            'tipo' => 'Tipo',
+            'estado' => 'Estado',
+        ];
+
+        if ($criterio === 'todos') {
+            $listaColumnas = implode(', ', array_values($columnas));
+            $sql = "SELECT * FROM vehiculos WHERE LOCATE(?, CONCAT_WS(' ', $listaColumnas)) > 0";
+            $stmt = $this->conexion->prepare($sql);
+            $stmt->execute([$valor]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
-        // Solo el numero de serie admite coincidencias parciales.
-        // LOCATE busca texto literal, sin interpretar % o _ como comodines.
-        $condicion = $criterio === 'Numero_Serie' ? 'LOCATE(?, Numero_Serie) > 0' : "$criterio = ?";
+        if (!isset($columnas[$criterio])) {
+            throw new InvalidArgumentException('Criterio de busqueda no valido.');
+        }
+
+        $columna = $columnas[$criterio];
+        if (in_array($criterio, ['precio', 'kilometraje'], true) && str_contains($valor, ':')) {
+            $limites = explode(':', $valor);
+            if (count($limites) !== 2 || !is_numeric($limites[0]) || !is_numeric($limites[1])
+                || (float) $limites[0] > (float) $limites[1]) {
+                throw new InvalidArgumentException('Rango de busqueda no valido.');
+            }
+
+            $sql = "SELECT * FROM vehiculos WHERE $columna BETWEEN ? AND ?";
+            $stmt = $this->conexion->prepare($sql);
+            $stmt->execute([$limites[0], $limites[1]]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        $condicion = in_array($criterio, ['tipo', 'estado'], true)
+            ? "$columna = ?"
+            : "LOCATE(?, $columna) > 0";
         $sql = "SELECT * FROM vehiculos WHERE $condicion";
         $stmt = $this->conexion->prepare($sql);
         $stmt->execute([$valor]);

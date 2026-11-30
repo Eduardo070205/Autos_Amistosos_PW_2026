@@ -131,6 +131,36 @@ class VentaDAO implements VentaEscritura, VentaLectura
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function consultarVentasFiltro(string $texto, ?string $desde, ?string $hasta): array
+    {
+        $condiciones = [];
+        $parametros = [];
+
+        if ($texto !== '') {
+            $condiciones[] = '(LOCATE(?, CAST(v.ID_Venta AS CHAR)) > 0
+                OR LOCATE(?, v.Cliente) > 0
+                OR LOCATE(?, v.Numero_Serie) > 0)';
+            array_push($parametros, $texto, $texto, $texto);
+        }
+        if ($desde !== null) {
+            $condiciones[] = 'v.Fecha_Venta >= ?';
+            $parametros[] = $desde;
+        }
+        if ($hasta !== null) {
+            $condiciones[] = 'v.Fecha_Venta <= ?';
+            $parametros[] = $hasta;
+        }
+
+        $sql = self::CONSULTA_VENTAS;
+        if ($condiciones !== []) {
+            $sql .= ' WHERE ' . implode(' AND ', $condiciones);
+        }
+        $sql .= self::ORDEN_VENTAS;
+        $stmt = $this->conexion->prepare($sql);
+        $stmt->execute($parametros);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     private function datosVenta(Venta $venta): array
     {
         return [

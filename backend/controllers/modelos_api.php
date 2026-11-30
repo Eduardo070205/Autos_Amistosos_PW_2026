@@ -176,9 +176,48 @@ if ($id === false) responder(['mensaje' => 'ID inválido.'], 400);
 try {
     $pdo = require __DIR__ . '/../config/database/conexion_bd.php';
     $dao = new ModeloDAO($pdo);
-    $datos = $id === null ? $dao->consultarModelos() : $dao->consultarModeloID($id);
+    $criterio = $_GET['criterio'] ?? null;
+    $valor = $_GET['valor'] ?? null;
+    $anio = $_GET['anio'] ?? null;
+    $nombreModelo = $_GET['nombre_modelo'] ?? null;
+    $filtros = array_filter([$criterio, $anio, $nombreModelo], static fn ($filtro): bool => $filtro !== null);
+
+    if (count($filtros) > 1 || ($id !== null && $filtros !== [])) {
+        responder(['mensaje' => 'Envía un solo criterio de búsqueda.'], 400);
+    }
+
+    if ($id !== null) {
+        $datos = $dao->consultarModeloID($id);
+    } elseif ($criterio !== null) {
+        $permitidos = ['todos', 'id', 'nombre_modelo', 'anio', 'fabricante', 'cilindros', 'puertas', 'peso', 'pasajeros', 'color', 'pais'];
+        if (!is_string($criterio) || !in_array($criterio, $permitidos, true) || !is_string($valor)) {
+            responder(['mensaje' => 'Criterio o valor de búsqueda no válido.'], 400);
+        }
+        $valor = trim($valor);
+        if ($valor === '' || strlen($valor) > 200) {
+            responder(['mensaje' => 'El valor de búsqueda está vacío o es demasiado largo.'], 400);
+        }
+        $datos = $dao->consultarModelosBusqueda($criterio, $valor);
+    } elseif ($anio !== null) {
+        $anioValidado = filter_var($anio, FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1, 'max_range' => 32767],
+        ]);
+        if ($anioValidado === false) {
+            responder(['mensaje' => 'El año debe ser un número entero válido.'], 400);
+        }
+        $datos = $dao->consultarModelosBusqueda('anio', (string) $anioValidado);
+    } elseif ($nombreModelo !== null) {
+        if (!is_string($nombreModelo) || trim($nombreModelo) === '' || strlen($nombreModelo) > 200) {
+            responder(['mensaje' => 'Nombre de modelo no válido.'], 400);
+        }
+        $datos = $dao->consultarModelosBusqueda('nombre_modelo', trim($nombreModelo));
+    } else {
+        $datos = $dao->consultarModelos();
+    }
     if ($datos === false) responder(['mensaje' => 'El modelo no existe.'], 404);
     responder(['datos' => $datos]);
+} catch (InvalidArgumentException $e) {
+    responder(['mensaje' => $e->getMessage()], 400);
 } catch (PDOException $e) {
     error_log($e->getMessage());
     responder(['mensaje' => 'No se pudieron consultar los modelos.'], 500);

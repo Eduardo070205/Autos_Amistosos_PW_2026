@@ -30,7 +30,31 @@ ejecutarApi(static function (string $metodo): array {
     $pdo = require __DIR__ . '/../config/database/conexion_bd.php';
     $dao = new VehiculoDAO($pdo);
     if ($metodo === 'GET') {
-        $resultado = $id === null ? $dao->consultarVehiculos() : $dao->consultarVehiculoID($id);
+        $criterio = $_GET['criterio'] ?? null;
+        $valor = $_GET['valor'] ?? null;
+        if (($id !== null && $criterio !== null) || ($criterio === null && $valor !== null)) {
+            throw new ErrorApi(400, 'Envía un solo criterio de búsqueda.');
+        }
+
+        if ($id !== null) {
+            $resultado = $dao->consultarVehiculoID($id);
+        } elseif ($criterio === null) {
+            $resultado = $dao->consultarVehiculos();
+        } else {
+            $permitidos = ['todos', 'id_vehiculo', 'numero_serie', 'id_modelo', 'fecha_fabricacion', 'precio', 'kilometraje', 'fecha_entrada', 'tipo', 'estado'];
+            if (!is_string($criterio) || !in_array($criterio, $permitidos, true) || !is_string($valor)) {
+                throw new ErrorApi(400, 'Criterio o valor de búsqueda no válido.');
+            }
+            $valor = trim($valor);
+            if ($valor === '' || strlen($valor) > 200) {
+                throw new ErrorApi(400, 'El valor de búsqueda está vacío o es demasiado largo.');
+            }
+            try {
+                $resultado = $dao->consultarVehiculosBusqueda($criterio, $valor);
+            } catch (InvalidArgumentException $e) {
+                throw new ErrorApi(400, $e->getMessage());
+            }
+        }
         if ($resultado === false) {
             throw new ErrorApi(404, 'El vehículo no existe.');
         }
