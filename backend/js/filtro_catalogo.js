@@ -14,6 +14,12 @@ function iniciarFiltroCatalogo({fields, predefinedOptions, rowsId, dataKey, empt
     const entries = u('#' + rowsId + ' tr[data-' + dataKey + ']').nodes.map(element => ({element, data: JSON.parse(element.dataset[dataKey])}));
     const normalize = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
     const filterFields = [['todos', 'Todos los campos', 'text'], ...fields];
+    const estrategiasFiltro = {
+        todos: (data, consulta) => fields.some(([field]) => normalize(data[field]).includes(consulta)),
+        text: (data, key, consulta) => normalize(data[key]).includes(consulta),
+        option: (data, key, consulta) => normalize(data[key]) === consulta,
+        numeric: (data, key, consulta, valorOriginal) => matchesNumericOption(data[key], valorOriginal)
+    };
     filterFields.forEach(([key, label]) => by.add(new Option(label, key)));
 
     // Filtrar las filas existentes mientras los scripts de cada catalogo consultan la API.
@@ -22,13 +28,14 @@ function iniciarFiltroCatalogo({fields, predefinedOptions, rowsId, dataKey, empt
         const query = control.value.trim();
         const [key, , mode] = filterFields.find(([field]) => field === by.value);
         const normalizedQuery = normalize(query);
+        const strategy = key === 'todos'
+            ? estrategiasFiltro.todos
+            : mode === 'range' || mode === 'select'
+                ? estrategiasFiltro.numeric
+                : estrategiasFiltro[mode];
         let visible = 0;
         entries.forEach(({element, data}) => {
-            const matches = !query || (key === 'todos'
-                ? fields.some(([field]) => normalize(data[field]).includes(normalizedQuery))
-                : mode === 'text' ? normalize(data[key]).includes(normalizedQuery)
-                : mode === 'option' ? normalize(data[key]) === normalizedQuery
-                : matchesNumericOption(data[key], query));
+            const matches = !query || strategy(data, key, normalizedQuery, query);
             element.hidden = !matches;
             if (matches) visible++;
         });
