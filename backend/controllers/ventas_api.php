@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/api_http.php';
+require_once __DIR__ . '/../adapters/AdaptadorAutenticacionCookie.php';
 require_once __DIR__ . '/../factories/FabricaServicios.php';
 require_once __DIR__ . '/../repositories/venta_dao.php';
 require_once __DIR__ . '/../repositories/usuario_dao.php';
@@ -27,13 +28,13 @@ ejecutarApi(static function (string $metodo): array {
 
     $pdo = require __DIR__ . '/../config/database/conexion_bd.php';
     if ($metodo === 'GET') {
-        $encabezados = array_change_key_case(getallheaders(), CASE_LOWER);
+        $encabezados = function_exists('getallheaders') ? getallheaders() : [];
+        $encabezados = is_array($encabezados) ? array_change_key_case($encabezados, CASE_LOWER) : [];
         $hayAutorizacion = isset($_SERVER['HTTP_AUTHORIZATION']) || isset($encabezados['authorization']);
-        if ($hayAutorizacion) {
-            requerirActorApi($pdo, ['Administrador', 'Empleado']);
-        } else {
-            requerirActorCookieApi($pdo, ['Administrador', 'Empleado']);
-        }
+        $autenticador = $hayAutorizacion
+            ? new AutenticadorBearerApi()
+            : new AdaptadorAutenticacionCookie();
+        $autenticador->requerirActor($pdo, ['Administrador', 'Empleado']);
     } else {
         requerirActorApi($pdo, ['Administrador', 'Empleado']);
     }

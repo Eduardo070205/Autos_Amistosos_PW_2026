@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../services/jwt_servicio.php';
+require_once __DIR__ . '/../contracts/autenticador_api.php';
 
 final class ErrorApi extends RuntimeException
 {
@@ -122,22 +123,10 @@ function creadoApi(string $endpoint, string $campoId, int|string $id): array
     return [['alta' => true, $campoId => $id], 201];
 }
 
-function requerirActorApi(PDO $pdo, array $roles): string
+function validarTokenActorApi(PDO $pdo, array $roles, string $token): string
 {
-    $encabezados = array_change_key_case(getallheaders(), CASE_LOWER);
-    $autorizacion = $_SERVER['HTTP_AUTHORIZATION']
-        ?? $encabezados['authorization']
-        ?? '';
-
-    if ($autorizacion === '') {
-        throw new ErrorApi(401, 'Inicia sesión para continuar.');
-    }
-    if (!preg_match('/\ABearer[ \t]+(\S+)\z/i', $autorizacion, $partes)) {
-        throw new ErrorApi(401, 'Encabezado de autorización inválido.');
-    }
-
     try {
-        $id = obtenerIdDesdeJwt($partes[1]);
+        $id = obtenerIdDesdeJwt($token);
     } catch (RuntimeException $e) {
         throw new ErrorApi(500, $e->getMessage());
     }
@@ -154,28 +143,28 @@ function requerirActorApi(PDO $pdo, array $roles): string
     return $id;
 }
 
-/** Valida la cookie HttpOnly de la sesion web para endpoints de solo lectura. */
-function requerirActorCookieApi(PDO $pdo, array $roles): string
+final class AutenticadorBearerApi implements AutenticadorApi
 {
-    $token = $_COOKIE['autos_access_token'] ?? null;
-    if (!is_string($token) || $token === '') {
-        throw new ErrorApi(401, 'Inicia sesiÃ³n para continuar.');
-    }
+    public function requerirActor(PDO $pdo, array $roles): string
+    {
+        $encabezados = function_exists('getallheaders') ? getallheaders() : [];
+        $encabezados = is_array($encabezados) ? array_change_key_case($encabezados, CASE_LOWER) : [];
+        $autorizacion = $_SERVER['HTTP_AUTHORIZATION']
+            ?? $encabezados['authorization']
+            ?? '';
 
-    try {
-        $id = obtenerIdDesdeJwt($token);
-    } catch (RuntimeException $e) {
-        throw new ErrorApi(500, $e->getMessage());
-    }
+        if ($autorizacion === '') {
+            throw new ErrorApi(401, 'Inicia sesión para continuar.');
+        }
+        if (!preg_match('/\ABearer[ \t]+(\S+)\z/i', $autorizacion, $partes)) {
+            throw new ErrorApi(401, 'Encabezado de autorización inválido.');
+        }
 
-    if ($id === null) {
-        throw new ErrorApi(401, 'Token invÃ¡lido o vencido.');
+        return validarTokenActorApi($pdo, $roles, $partes[1]);
     }
+}
 
-    $rol = (new UsuarioDAO($pdo))->consultarRolUsuario($id);
-    if (!in_array($rol, $roles, true)) {
-        throw new ErrorApi(403, 'No tienes permisos para esta operaciÃ³n.');
-    }
-
-    return $id;
+function requerirActorApi(PDO $pdo, array $roles): string
+{
+    return (new AutenticadorBearerApi())->requerirActor($pdo, $roles);
 }

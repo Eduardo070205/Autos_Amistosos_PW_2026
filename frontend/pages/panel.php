@@ -18,12 +18,14 @@ if ($idUsuario === null) {
 
 session_start();
 
-require_once __DIR__ . '/../../backend/repositories/venta_dao.php';
-require_once __DIR__ . '/../../backend/repositories/usuario_dao.php';
+require_once __DIR__ . '/../../backend/facades/FachadaPanel.php';
 
 try {
     $pdo = require __DIR__ . '/../../backend/config/database/conexion_bd.php';
-    $rol = (new UsuarioDAO($pdo))->consultarRolUsuario($idUsuario);
+    $hoy = new DateTimeImmutable('now', new DateTimeZone('America/Mexico_City'));
+    $datosPanel = (new FachadaPanel($pdo))->obtenerDatosPanel($idUsuario, $hoy);
+    $rol = $datosPanel['rol'];
+    $ventasDelMes = $datosPanel['ventasDelMes'];
 } catch (PDOException $e) {
     error_log('Error al verificar acceso al panel: ' . $e->getCode());
     http_response_code(500);
@@ -33,19 +35,6 @@ try {
 if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
     http_response_code(403);
     exit('No tienes permiso para acceder al panel.');
-}
-
-$ventasDelMes = null;
-try {
-    
-    $hoy = new DateTimeImmutable('now', new DateTimeZone('America/Mexico_City'));
-
-    $ventasDelMes = (new VentaDAO($pdo))->contarVentasMes(
-        (int) $hoy->format('Y'),
-        (int) $hoy->format('n')
-    );
-} catch (PDOException $e) {
-    error_log('Error al contar las ventas del mes: ' . $e->getCode());
 }
 ?>
 <!DOCTYPE html>
