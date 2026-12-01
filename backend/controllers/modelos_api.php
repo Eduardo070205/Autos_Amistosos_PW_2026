@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../repositories/modelo_dao.php';
 require_once __DIR__ . '/../repositories/usuario_dao.php';
+require_once __DIR__ . '/../factories/FabricaServicios.php';
 require_once __DIR__ . '/api_http.php';
 header('Content-Type: application/json; charset=utf-8');
 $modelo = null;
@@ -55,7 +56,6 @@ if (in_array($metodo, ['POST', 'PUT', 'PATCH', 'DELETE'], true)) {
 $camposVacios = array_fill_keys(array_keys(CAMPOS_MODELO), '');
 if ($metodo === 'POST') {
     require_once __DIR__ . '/../validaciones/validar_modelo.php';
-    require_once __DIR__ . '/../services/modelo_servicio.php';
 
     $entrada = json_decode(file_get_contents('php://input'));
     if (!$entrada instanceof stdClass) {
@@ -70,7 +70,7 @@ if ($metodo === 'POST') {
     }
 
     try {
-        $servicio = new ModeloServicio(new ModeloDAO($pdo));
+        $servicio = FabricaServicios::crearModeloServicio($pdo);
         $modelo = $servicio->registrarModelo($datos);
     } catch (PDOException $e) {
         if ((int) ($e->errorInfo[1] ?? 0) === 1062) {
@@ -100,7 +100,6 @@ if ($metodo === 'PUT' || $metodo === 'PATCH') {
     }
 
     require_once __DIR__ . '/../validaciones/validar_modelo.php';
-    require_once __DIR__ . '/../services/modelo_servicio.php';
     $entrada = json_decode(file_get_contents('php://input'));
     if (!$entrada instanceof stdClass) {
         responder(['cambio' => false, 'error' => 'Se esperaba un objeto JSON válido.'], 400);
@@ -122,7 +121,7 @@ if ($metodo === 'PUT' || $metodo === 'PATCH') {
 
     try {
         $dao = new ModeloDAO($pdo);
-        $servicio = new ModeloServicio($dao);
+        $servicio = FabricaServicios::crearModeloServicio($pdo);
         $pdo->beginTransaction();
         $actual = $dao->consultarModeloID($id, true);
         if ($actual === false) {
@@ -157,9 +156,8 @@ if ($metodo === 'DELETE') {
         responder(['baja' => false, 'error' => 'Se requiere un ID entero positivo.'], 400);
     }
 
-    require_once __DIR__ . '/../services/modelo_servicio.php';
     try {
-        $servicio = new ModeloServicio(new ModeloDAO($pdo));
+        $servicio = FabricaServicios::crearModeloServicio($pdo);
         if (!$servicio->eliminarModelo($id)) {
             responder(['baja' => false, 'error' => 'El modelo no existe.'], 404);
         }

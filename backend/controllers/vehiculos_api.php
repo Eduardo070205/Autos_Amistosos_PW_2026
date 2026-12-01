@@ -2,9 +2,9 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/api_http.php';
+require_once __DIR__ . '/../factories/FabricaServicios.php';
 require_once __DIR__ . '/../repositories/vehiculo_dao.php';
 require_once __DIR__ . '/../repositories/usuario_dao.php';
-require_once __DIR__ . '/../services/vehiculo_servicio.php';
 require_once __DIR__ . '/../validaciones/validar_vehiculo.php';
 
 ejecutarApi(static function (string $metodo): array {
@@ -62,7 +62,7 @@ ejecutarApi(static function (string $metodo): array {
     }
 
     requerirActorApi($pdo, ['Administrador', 'Empleado']);
-    $servicio = new VehiculoServicio($dao);
+    $servicio = FabricaServicios::crearVehiculoServicio($pdo);
     if ($metodo === 'POST') {
         if (!$servicio->agregarVehiculo($datos)) {
             throw new ErrorApi(500, 'No se pudo registrar el vehículo.');

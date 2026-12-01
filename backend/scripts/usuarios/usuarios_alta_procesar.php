@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../repositories/usuario_dao.php';
-require_once __DIR__ . '/../../services/usuario_servicio.php';
+require_once __DIR__ . '/../../factories/FabricaServicios.php';
 require_once __DIR__ . '/../../validaciones/validar_usuario.php';
 require_once __DIR__ . '/../../validaciones/validar_recaptcha.php';
 require_once __DIR__ . '/exigir_acceso_web.php';
@@ -57,7 +57,7 @@ if ($errores === [] && $error === null) {
             $errores['id_usuario'] = 'Ese ID de usuario ya está en uso.';
         } elseif ($dao->consultarUsuarioCorreo(trim($datos['email'])) !== false) {
             $errores['email'] = 'Ya existe una cuenta con ese correo electrónico.';
-        } elseif (!(new UsuarioServicio($dao))->agregarUsuario($datos, (int) $idRol)) {
+        } elseif (!FabricaServicios::crearUsuarioServicio($pdo)->agregarUsuario($datos, (int) $idRol)) {
             $error = 'No se pudo registrar la cuenta.';
         }
     } catch (PDOException $e) {

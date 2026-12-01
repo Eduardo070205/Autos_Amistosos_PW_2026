@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../services/jwt_servicio.php';
 require_once __DIR__ . '/../../repositories/usuario_dao.php';
-require_once __DIR__ . '/../../services/usuario_servicio.php';
+require_once __DIR__ . '/../../factories/FabricaServicios.php';
 require_once __DIR__ . '/../../validaciones/validar_recaptcha.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -25,7 +25,7 @@ if ($errorCaptcha !== null) {
 $error = 'El correo o la contraseña son incorrectos.';
 try {
     $pdo = require __DIR__ . '/../../config/database/conexion_bd.php';
-    $servicio = new UsuarioServicio(new UsuarioDAO($pdo));
+    $servicio = FabricaServicios::crearUsuarioServicio($pdo);
     $usuario = $servicio->autenticarUsuario($_POST);
 
     if ($usuario !== false) {

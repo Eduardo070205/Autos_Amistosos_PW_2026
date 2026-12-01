@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 // Cargar el DAO, el servicio y la funcion compartida de validacion.
 require_once __DIR__ . '/../../repositories/modelo_dao.php';
-require_once __DIR__ . '/../../services/modelo_servicio.php';
+require_once __DIR__ . '/../../factories/FabricaServicios.php';
 require_once __DIR__ . '/../../validaciones/validar_modelo.php';
 // La sesion conserva avisos y datos al regresar al formulario.
 session_start();
@@ -42,7 +42,7 @@ if ($errores === []) {
         // Construir las dependencias: conexion PDO -> DAO -> servicio.
         
         $dao = new ModeloDAO($pdo);
-        $servicio = new ModeloServicio($dao);
+        $servicio = FabricaServicios::crearModeloServicio($pdo);
         // Verificar que el registro siga existiendo antes de solicitar el cambio.
         if ($dao->consultarModeloID($id) === false) {
             $error = 'El modelo ya no existe.';

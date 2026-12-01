@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 // La baja usa el mismo servicio y repositorio que el alta y la modificacion.
 require_once __DIR__ . '/../../repositories/modelo_dao.php';
-require_once __DIR__ . '/../../services/modelo_servicio.php';
+require_once __DIR__ . '/../../factories/FabricaServicios.php';
 session_start();
 
 // Solo el formulario confirmado puede enviar el POST; GET no elimina nada.
@@ -32,7 +32,7 @@ try {
     // Pasar PDO al DAO y el DAO al servicio (inyeccion de dependencias).
     
     $dao = new ModeloDAO($pdo);
-    $servicio = new ModeloServicio($dao);
+    $servicio = FabricaServicios::crearModeloServicio($pdo);
     if (!$servicio->eliminarModelo($id)) {
         $error = 'El modelo ya no existe.';
     }

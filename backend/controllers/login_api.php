@@ -2,9 +2,9 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../services/jwt_servicio.php';
+require_once __DIR__ . '/../factories/FabricaServicios.php';
 require_once __DIR__ . '/api_http.php';
 require_once __DIR__ . '/../repositories/usuario_dao.php';
-require_once __DIR__ . '/../services/usuario_servicio.php';
 
 ejecutarApi(static function (): array {
     $datos = datosApi(['email', 'password']);
@@ -12,7 +12,7 @@ ejecutarApi(static function (): array {
 
     $pdo = require __DIR__ . '/../config/database/conexion_bd.php';
     $dao = new UsuarioDAO($pdo);
-    $usuario = (new UsuarioServicio($dao))->autenticarUsuario($datos);
+    $usuario = FabricaServicios::crearUsuarioServicio($pdo)->autenticarUsuario($datos);
     if ($usuario === false) {
         throw new ErrorApi(401, 'Credenciales incorrectas.');
     }

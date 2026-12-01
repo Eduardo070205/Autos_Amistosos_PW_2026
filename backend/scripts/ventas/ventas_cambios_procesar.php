@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../repositories/venta_dao.php';
-require_once __DIR__ . '/../../services/venta_servicio.php';
+require_once __DIR__ . '/../../factories/FabricaServicios.php';
 require_once __DIR__ . '/../../validaciones/validar_venta.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -40,7 +40,7 @@ if ($errores === []) {
     try {
         
         $dao = new VentaDAO($pdo);
-        $servicio = new VentaServicio($dao);
+        $servicio = FabricaServicios::crearVentaServicio($pdo);
         $ventaActual = $dao->consultarVentaID($idVenta);
         if ($ventaActual === false) {
             $error = 'La venta ya no existe.';

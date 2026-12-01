@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../repositories/venta_dao.php';
-require_once __DIR__ . '/../../services/venta_servicio.php';
+require_once __DIR__ . '/../../factories/FabricaServicios.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
@@ -32,7 +32,7 @@ $error = null;
 try {
     
     $dao = new VentaDAO($pdo);
-    $servicio = new VentaServicio($dao);
+    $servicio = FabricaServicios::crearVentaServicio($pdo);
     if (!$servicio->cancelarVenta($idVenta)) {
         $error = 'No se pudo cancelar la venta.';
     }

@@ -5,7 +5,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../validaciones/validar_modelo.php';
 require_once __DIR__ . '/../../repositories/modelo_dao.php';
-require_once __DIR__ . '/../../services/modelo_servicio.php';
+require_once __DIR__ . '/../../factories/FabricaServicios.php';
 
 session_start();
 $formulario = '../../../frontend/pages/formulario_modelo.php';
@@ -40,7 +40,7 @@ if ($errores !== []) {
     try {
         
         $modeloDAO = new ModeloDAO($pdo);
-        $modeloServicio = new ModeloServicio($modeloDAO);
+        $modeloServicio = FabricaServicios::crearModeloServicio($pdo);
         
         $res = $modeloServicio->agregarModelo($datos);
         $_SESSION['insercion_correcta'] = $res;

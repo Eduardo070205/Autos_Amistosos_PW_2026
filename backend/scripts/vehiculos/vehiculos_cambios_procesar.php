@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../repositories/vehiculo_dao.php';
-require_once __DIR__ . '/../../services/vehiculo_servicio.php';
+require_once __DIR__ . '/../../factories/FabricaServicios.php';
 require_once __DIR__ . '/../../validaciones/validar_vehiculo.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -37,7 +37,7 @@ if ($errores === []) {
     try {
         
         $dao = new VehiculoDAO($pdo);
-        $servicio = new VehiculoServicio($dao);
+        $servicio = FabricaServicios::crearVehiculoServicio($pdo);
         if ($dao->consultarVehiculoID($id) === false) {
             $error = 'El vehículo ya no existe.';
         } elseif ($servicio->actualizarVehiculo($id, $datos)) {

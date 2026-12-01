@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/api_http.php';
+require_once __DIR__ . '/../factories/FabricaServicios.php';
 require_once __DIR__ . '/../repositories/usuario_dao.php';
-require_once __DIR__ . '/../services/usuario_servicio.php';
 
 ejecutarApi(static function (string $metodo): array {
     $id = idApi($metodo, static fn (string $id): bool => preg_match('/\A[A-Za-z0-9]{1,10}\z/', $id) === 1);
@@ -22,7 +22,7 @@ ejecutarApi(static function (string $metodo): array {
     $pdo = require __DIR__ . '/../config/database/conexion_bd.php';
     $actor = requerirActorApi($pdo, ['Administrador']);
     $dao = new UsuarioDAO($pdo);
-    $servicio = new UsuarioServicio($dao);
+    $servicio = FabricaServicios::crearUsuarioServicio($pdo);
     if ($metodo === 'GET') {
         $resultado = $id === null ? $dao->consultarUsuarios() : $dao->consultarUsuarioID($id);
         if ($resultado === false) {

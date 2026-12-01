@@ -2,9 +2,9 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/api_http.php';
+require_once __DIR__ . '/../factories/FabricaServicios.php';
 require_once __DIR__ . '/../repositories/venta_dao.php';
 require_once __DIR__ . '/../repositories/usuario_dao.php';
-require_once __DIR__ . '/../services/venta_servicio.php';
 require_once __DIR__ . '/../validaciones/validar_venta.php';
 
 ejecutarApi(static function (string $metodo): array {
@@ -38,7 +38,7 @@ ejecutarApi(static function (string $metodo): array {
         requerirActorApi($pdo, ['Administrador', 'Empleado']);
     }
     $dao = new VentaDAO($pdo);
-    $servicio = new VentaServicio($dao);
+    $servicio = FabricaServicios::crearVentaServicio($pdo);
     if ($metodo === 'GET') {
         $texto = $_GET['q'] ?? '';
         $desde = $_GET['desde'] ?? '';

@@ -4,8 +4,7 @@ declare(strict_types=1);
 // Alta: recibir POST, validar datos, llamar al servicio y regresar con avisos de sesion.
 
 require_once __DIR__ . '/../../validaciones/validar_vehiculo.php';
-require_once __DIR__ . '/../../repositories/vehiculo_dao.php';
-require_once __DIR__ . '/../../services/vehiculo_servicio.php';
+require_once __DIR__ . '/../../factories/FabricaServicios.php';
 
 session_start();
 $formulario = '../../../frontend/pages/formulario_vehiculo.php';
@@ -39,8 +38,7 @@ if ($errores !== []) {
 } else {
     try {
         $pdo = require __DIR__ . '/../../config/database/conexion_bd.php';
-        $vehiculoDAO = new VehiculoDAO($pdo);
-        $vehiculoServicio = new VehiculoServicio($vehiculoDAO);
+        $vehiculoServicio = FabricaServicios::crearVehiculoServicio($pdo);
         
         $res = $vehiculoServicio->agregarVehiculo($datos);
         $_SESSION['insercion_correcta'] = $res;
