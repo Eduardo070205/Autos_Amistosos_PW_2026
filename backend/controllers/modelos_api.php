@@ -5,6 +5,8 @@ require_once __DIR__ . '/../repositories/modelo_dao.php';
 require_once __DIR__ . '/../repositories/usuario_dao.php';
 require_once __DIR__ . '/api_http.php';
 header('Content-Type: application/json; charset=utf-8');
+$modelo = null;
+
 function responder(array $datos, int $codigo = 200): void
 {
     http_response_code($codigo);

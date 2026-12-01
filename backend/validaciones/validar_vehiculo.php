@@ -23,9 +23,9 @@ function validarVehiculo(array $datos): array
         $errores['id_vehiculo'] = 'El ID debe tener exactamente 6 letras o números, sin espacios.';
     }
 
-    // VIN: 17 letras o digitos; no utiliza las letras I, O y Q.
-    if (!preg_match('/^[A-HJ-NPR-Z0-9]{17}$/iD', $valores['numero_serie'])) {
-        $errores['numero_serie'] = 'El VIN debe tener 17 letras o números, sin espacios ni las letras I, O o Q.';
+    // VIN (modo pruebas): cualquier letra o dígito, de 1 a 17 caracteres.
+    if (!preg_match('/^[A-Z0-9]{1,17}$/iD', $valores['numero_serie'])) {
+        $errores['numero_serie'] = 'El VIN debe tener hasta 17 letras o números, sin espacios.';
     }
 
     // INT con signo. El modelo debe ser un identificador positivo.

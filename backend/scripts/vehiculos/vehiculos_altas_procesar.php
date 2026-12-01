@@ -51,7 +51,9 @@ if ($errores !== []) {
     } catch (PDOException $e) {
         error_log('Error al registrar vehículo: ' . $e->getMessage());
         $_SESSION['datos_vehiculo'] = $datos;
-        $_SESSION['error_guardado'] = 'No se pudo registrar el vehículo. Revisa la conexión e intenta de nuevo.';
+        $_SESSION['error_guardado'] = (int) ($e->errorInfo[1] ?? 0) === 1062
+            ? 'El ID o el número de serie ya están registrados.'
+            : 'No se pudo registrar el vehículo. Revisa la conexión e intenta de nuevo.';
     }
 }
 if ($_SESSION['insercion_correcta']) {
