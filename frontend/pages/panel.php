@@ -22,10 +22,7 @@ require_once __DIR__ . '/../../backend/facades/FachadaPanel.php';
 
 try {
     $pdo = require __DIR__ . '/../../backend/config/database/conexion_bd.php';
-    $hoy = new DateTimeImmutable('now', new DateTimeZone('America/Mexico_City'));
-    $datosPanel = (new FachadaPanel($pdo))->obtenerDatosPanel($idUsuario, $hoy);
-    $rol = $datosPanel['rol'];
-    $ventasDelMes = $datosPanel['ventasDelMes'];
+    $rol = (new FachadaPanel($pdo))->obtenerRolPanel($idUsuario);
 } catch (PDOException $e) {
     error_log('Error al verificar acceso al panel: ' . $e->getCode());
     http_response_code(500);
@@ -105,7 +102,7 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-5h8l2 5h3M5 12v5h14v-5M7 17v2M17 17v2"/><circle cx="8" cy="14" r="1.2"/><circle cx="16" cy="14" r="1.2"/></svg>
                         </span>
                         <p class="label">Autos disponibles</p>
-                        <p class="value"><?= $vehiculosDisponibles ?? '—' ?></p>
+                        <p class="value" id="vehiculos-disponibles" aria-live="polite">—</p>
                         <p class="delta up">▲ 6 <span>nuevas unidades este mes</span></p>
                     </article>
 
@@ -114,7 +111,7 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M8 8h8M8 12h8"/></svg>
                         </span>
                         <p class="label">Ventas del mes</p>
-                        <p class="value"><?= $ventasDelMes ?? '—' ?></p>
+                        <p class="value" id="ventas-del-mes" aria-live="polite">—</p>
                         <p class="delta up">▲ 18% <span>vs. agosto</span></p>
                     </article>
 
@@ -377,6 +374,26 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
     </div>
 
     <script>
+        async function cargarIndicadoresPanel() {
+            const vehiculos = document.getElementById('vehiculos-disponibles');
+            const ventas = document.getElementById('ventas-del-mes');
+            try {
+                const respuesta = await fetch('../../backend/controllers/panel_api.php', {
+                    credentials: 'same-origin',
+                    headers: { 'Accept': 'application/json' },
+                });
+                const resultado = await respuesta.json();
+                if (!respuesta.ok || !resultado.ok) throw new Error('Error al cargar indicadores');
+                vehiculos.textContent = resultado.datos.vehiculosDisponibles;
+                ventas.textContent = resultado.datos.ventasDelMes;
+            } catch (error) {
+                vehiculos.textContent = '—';
+                ventas.textContent = '—';
+            }
+        }
+
+        cargarIndicadoresPanel();
+
         const saludoPanel = document.getElementById('saludo-panel');
 
         function actualizarSaludoPanel() {

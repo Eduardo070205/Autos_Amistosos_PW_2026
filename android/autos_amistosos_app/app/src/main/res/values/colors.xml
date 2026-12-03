@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta de login.css (Autos Amistosos) -->
+    <color name="aa_gold">#B8992F</color>
+    <color name="aa_gold_deep">#8A7420</color>
+    <color name="aa_gold_dark">#6F5D18</color>
+    <color name="aa_gold_tint">#F4ECD4</color>
+    <color name="aa_ink">#2B2A22</color>
+    <color name="aa_ink_deep">#1F1E18</color>
+    <color name="aa_muted">#736F63</color>
+    <color name="aa_line">#E8E2D0</color>
+    <color name="aa_bg_soft">#FAF7EE</color>
+    <color name="aa_white">#FFFFFF</color>
+    <color name="aa_danger">#C1443F</color>
+    <color name="aa_danger_bg">#FDF3F2</color>
+    <color name="aa_placeholder">#A8A291</color>
+    <color name="aa_white_90">#E6FFFFFF</color>
+    <color name="aa_white_82">#D1FFFFFF</color>
+</resources>

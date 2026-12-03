@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="feed_1"><b>Venta registrada</b> — folio AA-1042 (Toyota Corolla).</string>
+<string name="feed_2"><b>Nuevo cliente</b> — Laura Méndez completó su registro.</string>
+<string name="feed_3"><b>Prueba de manejo</b> confirmada — Kia Sportage, 05 Sep.</string>
+<string name="feed_4"><b>Inventario</b> — 3 unidades Mazda CX-5 recibidas.</string>
+</resources>

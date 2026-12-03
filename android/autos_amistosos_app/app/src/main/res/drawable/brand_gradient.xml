@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- linear-gradient(160deg, ink 0%, gold-deep 62%, gold 100%) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:centerY="0.62"
+        android:startColor="@color/aa_ink"
+        android:centerColor="@color/aa_gold_deep"
+        android:endColor="@color/aa_gold"
+        android:type="linear" />
+</shape>

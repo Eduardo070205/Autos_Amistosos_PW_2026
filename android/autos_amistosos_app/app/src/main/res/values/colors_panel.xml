@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    
+
+    <color name="aa_cream">#FDFBF4</color>
+    
+
+    <color name="aa_ok">#4F7A2F</color>
+    
+
+    <color name="aa_ok_bg">#EEF3E2</color>
+    
+
+    <color name="aa_ok_border">#D7E5C2</color>
+    
+
+    <color name="aa_pending">#A07D00</color>
+    
+
+    <color name="aa_pending_border">#E6D6A6</color>
+    
+
+    <color name="aa_danger_border">#F0D3D1</color>
+    
+
+    <color name="aa_topbar">#D1FFFFFF</color>
+    
+
+    <color name="aa_sidebar_end">#34322A</color>
+    
+
+    <color name="aa_white_16">#29FFFFFF</color>
+    
+
+    <color name="aa_white_12">#1FFFFFFF</color>
+    
+
+    <color name="aa_white_10">#1AFFFFFF</color>
+    
+
+    <color name="aa_white_07">#12FFFFFF</color>
+    
+
+    <color name="aa_white_50">#80FFFFFF</color>
+    
+
+    <color name="aa_white_60">#99FFFFFF</color>
+    
+
+</resources>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    
+
+    <style name="Panel.Card" parent="Widget.Material3.CardView.Outlined">
+        
+
+        <item name="cardBackgroundColor">@color/aa_white</item>
+        
+
+        <item name="strokeColor">@color/aa_line</item>
+        
+
+        <item name="strokeWidth">1dp</item>
+        
+
+        <item name="cardCornerRadius">20dp</item>
+        
+
+        <item name="cardElevation">3dp</item>
+        
+
+    </style>
+    
+
+    <style name="Panel.StatCard" parent="Panel.Card">
+        
+
+        <item name="cardCornerRadius">14dp</item>
+        
+
+    </style>
+    
+
+    <style name="Panel.CardTitle" parent="">
+        
+
+        <item name="android:textSize">16sp</item>
+        
+
+        <item name="android:textStyle">bold</item>
+        
+
+        <item name="android:textColor">@color/aa_ink_deep</item>
+        
+
+    </style>
+    
+
+    <style name="Panel.CardLink" parent="">
+        
+
+        <item name="android:textSize">13sp</item>
+        
+
+        <item name="android:textStyle">bold</item>
+        
+
+        <item name="android:textColor">@color/aa_gold_dark</item>
+        
+
+    </style>
+    
+
+    <style name="Panel.Th" parent="">
+        
+
+        <item name="android:textSize">11.5sp</item>
+        
+
+        <item name="android:textStyle">bold</item>
+        
+
+        <item name="android:textColor">@color/aa_muted</item>
+        
+
+        <item name="android:letterSpacing">0.08</item>
+        
+
+        <item name="android:paddingStart">16dp</item>
+        
+
+        <item name="android:paddingEnd">16dp</item>
+        
+
+        <item name="android:paddingBottom">10dp</item>
+        
+
+    </style>
+    
+
+    <style name="Panel.Td" parent="">
+        
+
+        <item name="android:textSize">14sp</item>
+        
+
+        <item name="android:textColor">@color/aa_ink</item>
+        
+
+        <item name="android:paddingStart">16dp</item>
+        
+
+        <item name="android:paddingEnd">16dp</item>
+        
+
+        <item name="android:paddingTop">13dp</item>
+        
+
+        <item name="android:paddingBottom">13dp</item>
+        
+
+    </style>
+    
+
+    <style name="Panel.Tag" parent="">
+        
+
+        <item name="android:textSize">11.8sp</item>
+        
+
+        <item name="android:textStyle">bold</item>
+        
+
+        <item name="android:paddingStart">10dp</item>
+        
+
+        <item name="android:paddingEnd">10dp</item>
+        
+
+        <item name="android:paddingTop">3dp</item>
+        
+
+        <item name="android:paddingBottom">3dp</item>
+        
+
+        <item name="android:drawableStart">@drawable/dot_tag</item>
+        
+
+        <item name="android:drawablePadding">6dp</item>
+        
+
+    </style>
+    
+
+    <style name="Panel.Nav" parent="">
+        
+
+        <item name="android:textSize">14.4sp</item>
+        
+
+        <item name="android:textStyle">bold</item>
+        
+
+    </style>
+    
+
+</resources>
