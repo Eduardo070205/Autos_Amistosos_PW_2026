@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    
+
+    <style name="Panel.RowBtn" parent="Widget.Material3.Button.OutlinedButton">
+        
+
+        <item name="android:minWidth">0dp</item>
+        
+
+        <item name="android:minHeight">0dp</item>
+        
+
+        <item name="android:insetTop">0dp</item>
+        
+
+        <item name="android:insetBottom">0dp</item>
+        
+
+        <item name="android:paddingStart">10dp</item>
+        
+
+        <item name="android:paddingEnd">10dp</item>
+        
+
+        <item name="android:paddingTop">8dp</item>
+        
+
+        <item name="android:paddingBottom">8dp</item>
+        
+
+        <item name="android:textSize">12.8sp</item>
+        
+
+        <item name="android:textStyle">bold</item>
+        
+
+        <item name="android:textAllCaps">false</item>
+        
+
+        <item name="android:textColor">@color/aa_ink_deep</item>
+        
+
+        <item name="backgroundTint">@color/aa_white</item>
+        
+
+        <item name="cornerRadius">20dp</item>
+        
+
+        <item name="strokeColor">@color/aa_line</item>
+        
+
+        <item name="strokeWidth">2dp</item>
+        
+
+        <item name="rippleColor">@color/aa_gold_tint</item>
+        
+
+    </style>
+    
+
+    <style name="Panel.RowBtn.Danger">
+        
+
+        <item name="android:textColor">@color/aa_danger_text</item>
+        
+
+        <item name="backgroundTint">@color/aa_danger_soft</item>
+        
+
+        <item name="strokeColor">@color/aa_danger_line</item>
+        
+
+        <item name="strokeWidth">1dp</item>
+        
+
+        <item name="rippleColor">@color/aa_danger_line</item>
+        
+
+    </style>
+    
+
+</resources>

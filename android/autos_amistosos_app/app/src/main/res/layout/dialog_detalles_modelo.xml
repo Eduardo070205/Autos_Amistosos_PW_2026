@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_dialog" android:orientation="vertical" android:padding="28dp">
+    
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Detalles del modelo" android:id="@+id/tvDetallesTitulo" android:layout_marginBottom="16dp" android:textColor="@color/aa_ink_deep" android:textSize="22sp" android:textStyle="bold"/>
+    
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:orientation="horizontal">
+        
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="ID" android:layout_weight="1" android:textColor="@color/aa_muted" android:textSize="15sp"/>
+        
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="" android:id="@+id/tvDetId" android:layout_weight="1" android:textColor="@color/aa_ink" android:textSize="15sp" android:textStyle="bold" tools:text="12"/>
+        
+
+    </LinearLayout>
+    
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:orientation="horizontal">
+        
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Modelo" android:layout_weight="1" android:textColor="@color/aa_muted" android:textSize="15sp"/>
+        
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="" android:id="@+id/tvDetModelo" android:layout_weight="1" android:textColor="@color/aa_ink" android:textSize="15sp" android:textStyle="bold" tools:text="Corolla"/>
+        
+
+    </LinearLayout>
+    
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:orientation="horizontal">
+        
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Fabricante" android:layout_weight="1" android:textColor="@color/aa_muted" android:textSize="15sp"/>
+        
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="" android:id="@+id/tvDetFabricante" android:layout_weight="1" android:textColor="@color/aa_ink" android:textSize="15sp" android:textStyle="bold" tools:text="Toyota"/>
+        
+
+    </LinearLayout>
+    
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:orientation="horizontal">
+        
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Año" android:layout_weight="1" android:textColor="@color/aa_muted" android:textSize="15sp"/>
+        
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="" android:id="@+id/tvDetAnio" android:layout_weight="1" android:textColor="@color/aa_ink" android:textSize="15sp" android:textStyle="bold" tools:text="2026"/>
+        
+
+    </LinearLayout>
+    
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:orientation="horizontal">
+        
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Color" android:layout_weight="1" android:textColor="@color/aa_muted" android:textSize="15sp"/>
+        
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="" android:id="@+id/tvDetColor" android:layout_weight="1" android:textColor="@color/aa_ink" android:textSize="15sp" android:textStyle="bold" tools:text="Blanco"/>
+        
+
+    </LinearLayout>
+    
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnCerrarDetalles" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginTop="14dp" android:insetTop="0dp" android:insetBottom="0dp" android:paddingStart="26dp" android:paddingEnd="26dp" android:text="Cerrar" android:textAllCaps="false" android:textColor="@color/aa_ink" android:textSize="14.7sp" android:textStyle="bold" app:backgroundTint="@color/aa_gold" app:cornerRadius="24dp" app:rippleColor="@color/aa_gold_deep"/>
+    
+
+</LinearLayout>

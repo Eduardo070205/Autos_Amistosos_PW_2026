@@ -6,23 +6,33 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/logo"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Autos_amistosos_app">
+
+
         <activity
             android:name=".LoginActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".PanelActivity"></activity>
+        <activity android:name=".PanelActivity" android:exported="false" />
+        <activity android:name=".ModelosActivity" android:exported="false" />
+        <activity android:name=".FormModelosActivity" android:exported="false" />
+        <activity android:name=".VehiculosActivity" android:exported="false" />
+        <activity android:name=".FormVehiculosActivity" android:exported="false" />
+        <activity android:name=".VentasActivity" android:exported="false" />
+        <activity android:name=".FormVentasActivity" android:exported="false" />
+
+        <!-- Y, fuera de <application>, cuando conectes la API: -->
+        <!-- <uses-permission android:name="android.permission.INTERNET" /> -->
+
     </application>
 
 </manifest>

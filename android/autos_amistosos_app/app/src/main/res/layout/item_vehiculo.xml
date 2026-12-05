@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            
+
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="" android:id="@+id/tvNumeroSerie" android:layout_weight="1" android:textColor="@color/aa_ink_deep" android:textSize="16sp" android:textStyle="bold" tools:text="1HGCM82633A004352"/>
+            
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ID" android:textColor="@color/aa_muted" android:textSize="12sp" android:textStyle="bold"/>
+            
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvIdVehiculo" android:layout_marginStart="4dp" android:textColor="@color/aa_muted" android:textSize="12sp" android:textStyle="bold" tools:text="7"/>
+            
+
+        </LinearLayout>
+        
+
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:orientation="horizontal">
+            
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvTipo" android:textColor="@color/aa_ink" android:textSize="14.4sp" tools:text="SUV"/>
+            
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="·" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:textColor="@color/aa_muted" android:textSize="14.4sp"/>
+            
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvEstado" android:textColor="@color/aa_muted" android:textSize="14.4sp" tools:text="Disponible"/>
+            
+
+        </LinearLayout>
+        
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+            
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MODELO" android:letterSpacing="0.06" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:textStyle="bold"/>
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvModelo" android:textColor="@color/aa_ink" android:textSize="14sp" tools:text="3"/>
+                
+
+            </LinearLayout>
+            
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2" android:orientation="vertical">
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PRECIO" android:letterSpacing="0.06" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:textStyle="bold"/>
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvPrecio" android:textColor="@color/aa_ink_deep" android:textSize="14sp" android:textStyle="bold" tools:text="$389,900.00"/>
+                
+
+            </LinearLayout>
+            
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2" android:orientation="vertical">
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="KILOMETRAJE" android:letterSpacing="0.06" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:textStyle="bold"/>
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvKilometraje" android:textColor="@color/aa_ink" android:textSize="14sp" tools:text="12000"/>
+                
+
+            </LinearLayout>
+            
+
+        </LinearLayout>
+        
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+            
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnDetalles" style="@style/Panel.RowBtn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="Detalles"/>
+            
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnEditar" style="@style/Panel.RowBtn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="Editar"/>
+            
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnEliminar" style="@style/Panel.RowBtn.Danger" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1" android:text="Eliminar"/>
+            
+
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/aa_line"/>
+    
+
+</LinearLayout>

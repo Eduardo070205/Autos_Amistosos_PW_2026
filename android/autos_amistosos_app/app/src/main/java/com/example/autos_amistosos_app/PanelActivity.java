@@ -1,17 +1,43 @@
 package com.example.autos_amistosos_app;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.view.WindowCompat;
+import com.example.autos_amistosos_app.FormVentasActivity;
+import com.example.autos_amistosos_app.R;
 
-public class PanelActivity extends AppCompatActivity {
+import java.util.Calendar;
+
+public class PanelActivity extends com.example.autosamistosos.BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_panel);
+        configurarMenu();
 
+        // Saludo según la hora, como en el JavaScript de panel.php
+        TextView tvSaludo = findViewById(R.id.tvSaludo);
+        String nombre = sesion.nombre();
+        tvSaludo.setText(saludo() + (nombre.isEmpty() ? "" : ", " + nombre));
+
+        ((TextView) findViewById(R.id.tvIniciales)).setText(sesion.iniciales());
+
+        findViewById(R.id.btnExportar).setOnClickListener(v -> toast("Exportar estará disponible próximamente."));
+        findViewById(R.id.btnRegistrarVenta).setOnClickListener(v ->
+                startActivity(new Intent(this, FormVentasActivity.class)));
+
+        // TODO: cargar los indicadores desde tu API (panel_api.php):
+        //   ((TextView) findViewById(R.id.tvVehiculosDisponibles)).setText(...);
+        //   ((TextView) findViewById(R.id.tvVentasMes)).setText(...);
+        //   ((TextView) findViewById(R.id.tvBadgeVehiculos)).setText(...);
+    }
+
+    private String saludo() {
+        int hora = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+        if (hora >= 5 && hora < 12) return "Buenos días";
+        if (hora >= 12 && hora < 19) return "Buenas tardes";
+        return "Buenas noches";
     }
 }

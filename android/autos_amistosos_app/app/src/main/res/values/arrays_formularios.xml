@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    
+
+    <string-array name="tipo_vehiculo_entries">
+        
+
+        <item>Selecciona el tipo</item>
+        
+
+        <item>Nuevo</item>
+        
+
+        <item>Usado</item>
+        
+
+    </string-array>
+    
+
+    <string-array name="estado_vehiculo_entries">
+        
+
+        <item>Disponible</item>
+        
+
+        <item>Reservado</item>
+        
+
+        <item>Vendido</item>
+        
+
+    </string-array>
+    
+
+    <string-array name="forma_pago_entries">
+        
+
+        <item>Selecciona una forma de pago</item>
+        
+
+        <item>Transferencia</item>
+        
+
+        <item>Efectivo</item>
+        
+
+        <item>Tarjeta</item>
+        
+
+        <item>Financiamiento</item>
+        
+
+    </string-array>
+    
+
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_modal" android:orientation="vertical">
+    
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="28dp" android:paddingTop="24dp" android:paddingEnd="28dp" android:paddingBottom="24dp">
+        
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="¿Cancelar venta?" android:layout_weight="1" android:textColor="@color/aa_ink_deep" android:textSize="20sp" android:textStyle="bold"/>
+        
+
+        <ImageView android:id="@+id/btnCerrarCancelar" android:layout_width="32dp" android:layout_height="32dp" android:clickable="true" android:contentDescription="Cerrar" android:focusable="true" android:padding="6dp" android:src="@drawable/ic_close" app:tint="@color/aa_muted"/>
+        
+
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/aa_line"/>
+    
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="28dp" android:paddingTop="24dp" android:paddingEnd="28dp" android:paddingBottom="24dp">
+        
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvMensajeCancelarVenta" android:lineSpacingMultiplier="1.3" android:textColor="@color/aa_ink" android:textSize="16.8sp" tools:text="¿Seguro que deseas cancelar la venta con folio 1042?"/>
+        
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="La venta quedará en el historial y el vehículo volverá al inventario." android:layout_marginTop="8dp" android:textColor="@color/aa_danger" android:textSize="16sp"/>
+        
+
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/aa_line"/>
+    
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" android:orientation="horizontal" android:paddingStart="28dp" android:paddingTop="20dp" android:paddingEnd="28dp" android:paddingBottom="24dp">
+        
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnVolverBaja" style="@style/Panel.RowBtn" android:layout_width="wrap_content" android:layout_height="46dp" android:paddingStart="22dp" android:paddingEnd="22dp" android:text="Volver" android:textSize="14.7sp"/>
+        
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnConfirmarBaja" style="@style/Panel.RowBtn.Danger" android:layout_width="wrap_content" android:layout_height="46dp" android:layout_marginStart="12dp" android:enabled="false" android:paddingStart="22dp" android:paddingEnd="22dp" android:text="Sí, cancelar venta" android:textSize="14.7sp"/>
+        
+
+    </LinearLayout>
+</LinearLayout>

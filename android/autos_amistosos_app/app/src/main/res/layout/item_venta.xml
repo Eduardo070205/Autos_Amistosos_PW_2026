@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Folio" android:textColor="@color/aa_ink_deep" android:textSize="16sp" android:textStyle="bold"/>
+            
+
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="" android:id="@+id/tvFolio" android:layout_marginStart="5dp" android:layout_weight="1" android:textColor="@color/aa_ink_deep" android:textSize="16sp" android:textStyle="bold" tools:text="1042"/>
+            
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvEstado" android:textColor="@color/aa_muted" android:textSize="13sp" android:textStyle="bold" tools:text="Activa"/>
+            
+
+        </LinearLayout>
+        
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CLIENTE" android:letterSpacing="0.06" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:textStyle="bold"/>
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvCliente" android:textColor="@color/aa_ink" android:textSize="14sp" tools:text="María González"/>
+                
+
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="EMPLEADO" android:letterSpacing="0.06" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:textStyle="bold"/>
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvEmpleado" android:textColor="@color/aa_ink" android:textSize="14sp" tools:text="Diana P."/>
+                
+
+            </LinearLayout>
+        </LinearLayout>
+        
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VEHÍCULO" android:letterSpacing="0.06" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:textStyle="bold"/>
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvModelo" android:textColor="@color/aa_ink" android:textSize="14sp" tools:text="Corolla"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvVin" android:textColor="@color/aa_muted" android:textSize="12sp" tools:text="1HGCM82633A004352"/>
+                
+
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="FORMA DE PAGO" android:letterSpacing="0.06" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:textStyle="bold"/>
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvFormaPago" android:textColor="@color/aa_ink" android:textSize="14sp" tools:text="Contado"/>
+                
+
+            </LinearLayout>
+        </LinearLayout>
+        
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="FECHA" android:letterSpacing="0.06" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:textStyle="bold"/>
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvFecha" android:textColor="@color/aa_ink" android:textSize="14sp" tools:text="2026-09-02"/>
+                
+
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PRECIO FINAL" android:letterSpacing="0.06" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:textStyle="bold"/>
+                
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvPrecioFinal" android:textColor="@color/aa_ink_deep" android:textSize="15sp" android:textStyle="bold" tools:text="$389,900.00"/>
+                
+
+            </LinearLayout>
+        </LinearLayout>
+        
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+            
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnDetalles" style="@style/Panel.RowBtn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="0.9" android:paddingStart="8dp" android:paddingEnd="8dp" android:text="Detalles"/>
+            
+
+            <!-- Modificar y Cancelar venta solo se muestran si Estado_Venta == "Activa" -->
+            
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnModificar" style="@style/Panel.RowBtn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:paddingStart="8dp" android:paddingEnd="8dp" android:text="Modificar"/>
+            
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCancelarVenta" style="@style/Panel.RowBtn.Danger" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="1.3" android:paddingStart="8dp" android:paddingEnd="8dp" android:text="Cancelar venta"/>
+            
+
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/aa_line"/>
+    
+
+</LinearLayout>

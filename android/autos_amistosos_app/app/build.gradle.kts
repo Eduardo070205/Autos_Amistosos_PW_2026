@@ -5,13 +5,13 @@ plugins {
 android {
     namespace = "com.example.autos_amistosos_app"
     compileSdk {
-        version = release(37)
+        version = release(36)
     }
 
     defaultConfig {
         applicationId = "com.example.autos_amistosos_app"
-        minSdk = 37
-        targetSdk = 37
+        minSdk = 36
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 

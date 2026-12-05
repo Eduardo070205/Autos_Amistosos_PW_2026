@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    
+
+    <color name="aa_select_border">#B8B19E</color>
+    
+
+    <color name="aa_danger_text">#A12E29</color>
+    
+
+    <color name="aa_danger_soft">#FCECEA</color>
+    
+
+    <color name="aa_danger_line">#EDBDB9</color>
+    
+
+</resources>
