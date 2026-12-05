@@ -1,4 +1,4 @@
-package com.example.autos_amistosos_app.Adapter;
+package com.example.autos_amistosos_app.adapter;
 
 import android.view.View;
 import android.view.ViewGroup;

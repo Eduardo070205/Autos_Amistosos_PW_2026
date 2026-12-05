@@ -1,4 +1,4 @@
-package com.example.autos_amistosos_app;
+package com.example.autos_amistosos_app.ui.vehiculos;
 
 import android.app.Dialog;
 import android.content.Intent;
@@ -13,7 +13,10 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.ConcatAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.autos_amistosos_app.Adapter.VistaAdapter;
+import com.example.autos_amistosos_app.adapter.VistaAdapter;
+import com.example.autos_amistosos_app.R;
+import com.example.autos_amistosos_app.ui.base.BaseActivity;
+import com.example.autos_amistosos_app.ui.panel.PanelActivity;
 
 import java.util.ArrayList;
 import java.util.List;

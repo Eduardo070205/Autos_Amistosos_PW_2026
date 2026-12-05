@@ -1,4 +1,8 @@
-package com.example.autos_amistosos_app;
+package com.example.autos_amistosos_app.ui.base;
+
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import android.app.Activity;
 import android.app.DatePickerDialog;
@@ -18,12 +22,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
-import com.example.autos_amistosos_app.LoginActivity;
-import com.example.autos_amistosos_app.ModelosActivity;
-import com.example.autos_amistosos_app.PanelActivity;
+import com.example.autos_amistosos_app.ui.login.LoginActivity;
+import com.example.autos_amistosos_app.ui.modelos.ModelosActivity;
+import com.example.autos_amistosos_app.ui.panel.PanelActivity;
 import com.example.autos_amistosos_app.R;
-import com.example.autos_amistosos_app.VehiculosActivity;
-import com.example.autos_amistosos_app.VentasActivity;
+import com.example.autos_amistosos_app.ui.vehiculos.VehiculosActivity;
+import com.example.autos_amistosos_app.ui.ventas.VentasActivity;
+import com.example.autos_amistosos_app.data.sesion.Sesion;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.Calendar;
@@ -178,5 +183,20 @@ public abstract class BaseActivity extends AppCompatActivity {
             campo.setText("");
             campo.setError(null);
         }
+    }
+
+    protected void ocultarBarrasSistema() {
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        WindowInsetsControllerCompat c =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        c.setSystemBarsBehavior(
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        c.hide(WindowInsetsCompat.Type.systemBars());
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) ocultarBarrasSistema();   // se vuelven a ocultar tras un diálogo o el teclado
     }
 }

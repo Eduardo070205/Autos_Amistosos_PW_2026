@@ -1,10 +1,13 @@
-package com.example.autos_amistosos_app;
+package com.example.autos_amistosos_app.ui.vehiculos;
 
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
+
+import com.example.autos_amistosos_app.R;
+import com.example.autos_amistosos_app.ui.base.BaseActivity;
 
 /** Alta (sin extras) o edición (con EXTRA_ID de 6 caracteres) de un vehículo. */
 public class FormVehiculosActivity extends BaseActivity {

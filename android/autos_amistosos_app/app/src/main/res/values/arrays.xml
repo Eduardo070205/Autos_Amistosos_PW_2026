@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="criterios_modelos">
+        <item>Todos</item>
+        <item>Nombre del modelo</item>
+        <item>Fabricante</item>
+        <item>Año</item>
+        <item>Color</item>
+        <item>País de fabricación</item>
+        <item>Cilindros</item>
+        <item>Puertas</item>
+        <item>Peso (kg)</item>
+        <item>Pasajeros</item>
+        <item>ID</item>
+    </string-array>
+</resources>

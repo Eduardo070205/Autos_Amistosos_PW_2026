@@ -1,4 +1,4 @@
-package com.example.autos_amistosos_app;
+package com.example.autos_amistosos_app.ui.ventas;
 
 import android.os.Bundle;
 import android.view.View;
@@ -6,6 +6,9 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
+
+import com.example.autos_amistosos_app.R;
+import com.example.autos_amistosos_app.ui.base.BaseActivity;
 
 /** Alta (sin extras) o modificación (con EXTRA_ID) de una venta. */
 public class FormVentasActivity extends BaseActivity {

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SOLO PARA DESARROLLO: permite http:// (sin cifrar) hacia tu PC.
+  Android 9+ bloquea http por defecto. En producción usa https y borra este archivo.
+  Agrega la IP de tu PC si pruebas con un celular real.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

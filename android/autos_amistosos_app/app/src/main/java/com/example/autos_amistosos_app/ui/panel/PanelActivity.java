@@ -1,11 +1,12 @@
-package com.example.autos_amistosos_app;
+package com.example.autos_amistosos_app.ui.panel;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 
-import com.example.autos_amistosos_app.FormVentasActivity;
 import com.example.autos_amistosos_app.R;
+import com.example.autos_amistosos_app.ui.base.BaseActivity;
+import com.example.autos_amistosos_app.ui.ventas.FormVentasActivity;
 
 import java.util.Calendar;
 

@@ -21,22 +21,31 @@
             
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Buscar por" android:layout_marginTop="0dp" android:layout_marginBottom="8dp" android:textColor="@color/aa_ink_deep" android:textSize="13.5sp" android:textStyle="bold"/>
-            
 
-            <Spinner android:id="@+id/spBuscarPor" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_select_spinner" android:minHeight="46dp" android:paddingStart="13dp" android:paddingEnd="36dp" android:spinnerMode="dropdown"/>
+
+            <Spinner
+                android:id="@+id/spBuscarPor"
+                android:layout_width="match_parent"
+                android:layout_height="51dp"
+                android:background="@drawable/bg_select_spinner"
+                android:entries="@array/criterios_modelos"
+                android:minHeight="46dp"
+                android:paddingStart="13dp"
+                android:paddingEnd="36dp"
+                android:spinnerMode="dropdown" />
             
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Valor" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:textColor="@color/aa_ink_deep" android:textSize="13.5sp" android:textStyle="bold"/>
             
 
             <FrameLayout android:id="@+id/filterContainer" android:layout_width="match_parent" android:layout_height="wrap_content">
-                
+
 
                 <EditText android:id="@+id/etFiltroValor" android:layout_width="match_parent" android:layout_height="wrap_content" android:autofillHints="" android:background="@drawable/bg_input" android:hint="Escribe para filtrar" android:imeOptions="actionSearch" android:inputType="text" android:maxLines="1" android:minHeight="46dp" android:paddingStart="13dp" android:paddingTop="10dp" android:paddingEnd="13dp" android:paddingBottom="10dp" android:textColor="@color/aa_ink" android:textColorHint="@color/aa_placeholder" android:textSize="16sp"/>
-                
+
 
             </FrameLayout>
-            
+
 
             <com.google.android.material.button.MaterialButton android:id="@+id/btnLimpiarFiltro" style="@style/Panel.RowBtn" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="16dp" android:text="Limpiar filtro" android:textSize="14.7sp"/>
             

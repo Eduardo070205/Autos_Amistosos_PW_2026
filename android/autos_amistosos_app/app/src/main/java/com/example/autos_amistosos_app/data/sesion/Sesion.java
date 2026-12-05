@@ -1,4 +1,4 @@
-package com.example.autos_amistosos_app;
+package com.example.autos_amistosos_app.data.sesion;
 
 import android.content.Context;
 import android.content.SharedPreferences;
