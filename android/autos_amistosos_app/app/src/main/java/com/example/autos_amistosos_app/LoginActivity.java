@@ -23,7 +23,7 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         // Si ya hay sesión guardada, entra directo al panel
-        if (new com.example.autosamistosos.Sesion(this).activa()) {
+        if (new Sesion(this).activa()) {
             abrirPanel();
             return;
         }
@@ -66,7 +66,7 @@ public class LoginActivity extends AppCompatActivity {
 
     /** Llamar cuando la API confirme el inicio de sesión. */
     private void sesionIniciada(String token, String nombre, String rol) {
-        new com.example.autosamistosos.Sesion(this).guardar(token, nombre, rol);
+        new Sesion(this).guardar(token, nombre, rol);
         abrirPanel();
     }
 

@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class VehiculosActivity extends com.example.autosamistosos.BaseActivity {
+public class VehiculosActivity extends BaseActivity {
 
     private final List<Vehiculo> vehiculos = new ArrayList<>();
     private VehiculoAdapter adapter;

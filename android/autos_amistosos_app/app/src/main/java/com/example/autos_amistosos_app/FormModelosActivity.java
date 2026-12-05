@@ -9,7 +9,7 @@ import com.example.autos_amistosos_app.ModelosActivity;
 import com.example.autos_amistosos_app.R;
 
 /** Alta (sin extras) o modificación (con EXTRA_ID) de un modelo. */
-public class FormModelosActivity extends com.example.autosamistosos.BaseActivity {
+public class FormModelosActivity extends BaseActivity {
 
     public static final String EXTRA_ID = "id";
 

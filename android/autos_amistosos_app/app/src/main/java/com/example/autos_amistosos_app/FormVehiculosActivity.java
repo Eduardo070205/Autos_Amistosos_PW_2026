@@ -7,7 +7,7 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 /** Alta (sin extras) o edición (con EXTRA_ID de 6 caracteres) de un vehículo. */
-public class FormVehiculosActivity extends com.example.autosamistosos.BaseActivity {
+public class FormVehiculosActivity extends BaseActivity {
 
     public static final String EXTRA_ID = "id";
 

@@ -8,7 +8,7 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 /** Alta (sin extras) o modificación (con EXTRA_ID) de una venta. */
-public class FormVentasActivity extends com.example.autosamistosos.BaseActivity {
+public class FormVentasActivity extends BaseActivity {
 
     public static final String EXTRA_ID = "id";
 

@@ -1,4 +1,4 @@
-package com.example.autosamistosos;
+package com.example.autos_amistosos_app;
 
 import android.app.Activity;
 import android.app.DatePickerDialog;
@@ -36,11 +36,11 @@ import java.util.Locale;
 public abstract class BaseActivity extends AppCompatActivity {
 
     protected DrawerLayout drawerLayout;
-    protected com.example.autosamistosos.Sesion sesion;
+    protected Sesion sesion;
 
     /** Llamar en onCreate DESPUÉS de setContentView(). */
     protected void configurarMenu() {
-        sesion = new com.example.autosamistosos.Sesion(this);
+        sesion = new Sesion(this);
         drawerLayout = findViewById(R.id.drawerLayout);
 
         // Botón de la barra superior

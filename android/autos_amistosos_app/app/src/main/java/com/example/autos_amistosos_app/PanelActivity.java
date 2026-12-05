@@ -9,7 +9,7 @@ import com.example.autos_amistosos_app.R;
 
 import java.util.Calendar;
 
-public class PanelActivity extends com.example.autosamistosos.BaseActivity {
+public class PanelActivity extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

@@ -15,7 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ModelosActivity extends com.example.autosamistosos.BaseActivity {
+public class ModelosActivity extends BaseActivity {
 
     private final List<Modelo> modelos = new ArrayList<>();
     private ModeloAdapter adapter;
