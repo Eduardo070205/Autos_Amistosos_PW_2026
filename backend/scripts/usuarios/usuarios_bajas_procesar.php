@@ -11,7 +11,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 $pdo = exigirAccesoWeb(
     ['Administrador'],
-    '../../../frontend/pages/login.php',
+    '../../../login',
     $idUsuario
 );
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../backend/scripts/usuarios/exigir_acceso_web.php';
 
-$pdo = exigirAccesoWeb(['Administrador'], 'login.php', $idUsuario);
+$pdo = exigirAccesoWeb(['Administrador'], null, $idUsuario);
 
 session_start();
 try {

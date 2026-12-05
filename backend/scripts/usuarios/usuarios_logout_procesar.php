@@ -33,6 +33,6 @@ if (isset($_COOKIE[session_name()]) && session_start()) {
 
 $destino = ($_POST['origen'] ?? null) === 'inicio'
     ? '../../../index.html'
-    : '../../../frontend/pages/login.php';
+    : '../../../login';
 header('Location: ' . $destino, true, 303);
 exit;

@@ -40,7 +40,7 @@ try {
         <div class="main">
             <header class="topbar">
                 <div class="page-id"><small>ABCC / Usuarios</small><b>Registro</b></div>
-                <a class="btn btn-ghost btn-outline-secondary" href="panel.php">Volver al panel</a>
+                <a class="btn btn-ghost btn-outline-secondary" href="../../panel">Volver al panel</a>
             </header>
             <main class="content">
                 <?php require __DIR__ . '/avisos_registro.php'; ?>
@@ -89,7 +89,7 @@ try {
                         </div>
                         <div class="model-actions">
                             <a class="btn btn-outline-secondary" href="usuarios.php">Ver usuarios</a>
-                            <a class="btn btn-ghost btn-outline-secondary" href="panel.php">Cancelar</a>
+                            <a class="btn btn-ghost btn-outline-secondary" href="../../panel">Cancelar</a>
                             <button type="submit" class="btn btn-primary"<?= $rolesRegistro === [] ? ' disabled' : '' ?>>Registrar usuario</button>
                         </div>
                     </form>

@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../repositories/usuario_dao.php';
 
 function exigirAccesoWeb(
     array $roles,
-    string $urlLogin = 'login.php',
+    ?string $urlLogin = null,
     ?string &$idUsuario = null
 ): PDO
 {
@@ -18,6 +18,19 @@ function exigirAccesoWeb(
             : null;
 
         if ($idUsuario === null) {
+            if ($urlLogin === null) {
+                $raizAplicacion = realpath(dirname(__DIR__, 3));
+                $documentRoot = realpath((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''));
+                $prefijo = '';
+                if ($raizAplicacion !== false && $documentRoot !== false) {
+                    $raizAplicacion = str_replace('\\', '/', $raizAplicacion);
+                    $documentRoot = rtrim(str_replace('\\', '/', $documentRoot), '/');
+                    if (strcasecmp(substr($raizAplicacion, 0, strlen($documentRoot)), $documentRoot) === 0) {
+                        $prefijo = substr($raizAplicacion, strlen($documentRoot));
+                    }
+                }
+                $urlLogin = '/' . trim(str_replace('\\', '/', $prefijo), '/') . (trim($prefijo, '/') === '' ? '' : '/') . 'login';
+            }
             header('Location: ' . $urlLogin, true, 303);
             exit;
         }

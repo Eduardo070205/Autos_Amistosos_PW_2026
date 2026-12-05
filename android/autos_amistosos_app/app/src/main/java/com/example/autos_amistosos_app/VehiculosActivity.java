@@ -10,7 +10,10 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.ConcatAdapter;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.autos_amistosos_app.Adapter.VistaAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,15 +31,20 @@ public class VehiculosActivity extends BaseActivity {
         setContentView(R.layout.activity_vehiculos);
         configurarMenu();
 
-        tvVacio = findViewById(R.id.tvVacio);
-        tvResultados = findViewById(R.id.tvResultados);
+        // El encabezado (título, botón, filtros) y el pie son filas de la MISMA lista,
+        // así el RecyclerView es lo único que se desplaza y las filas se crean de forma perezosa.
+        RecyclerView rv = findViewById(R.id.rvVehiculos);
+        View header = getLayoutInflater().inflate(R.layout.header_vehiculos, rv, false);
+        View footer = getLayoutInflater().inflate(R.layout.footer_lista, rv, false);
+        tvVacio = footer.findViewById(R.id.tvVacio);
+        tvResultados = header.findViewById(R.id.tvResultados);
 
         findViewById(R.id.btnVolverPanel).setOnClickListener(v -> irA(PanelActivity.class));
-        findViewById(R.id.btnAgregarVehiculo).setOnClickListener(v ->
+        header.findViewById(R.id.btnAgregarVehiculo).setOnClickListener(v ->
                 startActivity(new Intent(this, FormVehiculosActivity.class)));
 
-        EditText etFiltro = findViewById(R.id.etFiltroValor);
-        findViewById(R.id.btnLimpiarFiltro).setOnClickListener(v -> etFiltro.setText(""));
+        EditText etFiltro = header.findViewById(R.id.etFiltroValor);
+        header.findViewById(R.id.btnLimpiarFiltro).setOnClickListener(v -> etFiltro.setText(""));
         // TODO: filtrar con spBuscarPor + etFiltroValor (filtro_catalogo.js)
 
         adapter = new VehiculoAdapter(vehiculos, new VehiculoAdapter.Acciones() {
@@ -44,7 +52,7 @@ public class VehiculosActivity extends BaseActivity {
             @Override public void editar(Vehiculo x)   { abrirFormulario(x); }
             @Override public void eliminar(Vehiculo x) { confirmarEliminar(x); }
         });
-        ((RecyclerView) findViewById(R.id.rvVehiculos)).setAdapter(adapter);
+        rv.setAdapter(new ConcatAdapter(new VistaAdapter(header), adapter, new VistaAdapter(footer)));
     }
 
     @Override

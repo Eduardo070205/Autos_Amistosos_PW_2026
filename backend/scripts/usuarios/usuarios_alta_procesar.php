@@ -17,12 +17,12 @@ session_start();
 $desdePanel = ($_POST['origen'] ?? null) === 'panel';
 
 $pdo = $desdePanel
-    ? exigirAccesoWeb(['Administrador'], '../../../frontend/pages/login.php')
+    ? exigirAccesoWeb(['Administrador'], '../../../login')
     : null;
 
 $destino = $desdePanel
     ? '../../../frontend/pages/registro_usuario.php'
-    : '../../../frontend/pages/registro.php';
+    : '../../../registro';
 
 $clave = $desdePanel ? 'registro_panel' : 'registro_cliente';
 

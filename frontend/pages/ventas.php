@@ -40,6 +40,7 @@ function escaparVenta(string $valor): string
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php require_once __DIR__ . '/url_base.php'; ?><base href="<?= htmlspecialchars(obtenerBaseFrontend(), ENT_QUOTES, 'UTF-8') ?>">
     <title>Ventas - Autos Amistosos</title>
     <link rel="icon" type="image/png" href="../images/logo.png">
     <link rel="stylesheet" href="../css/bootstrap-base.css">
@@ -58,7 +59,7 @@ function escaparVenta(string $valor): string
         <div class="main">
             <header class="topbar">
                 <div class="page-id"><small>ABCC / Ventas</small><b>Ventas</b></div>
-                <a class="btn btn-ghost btn-outline-secondary" href="panel.php">Volver al panel</a>
+                <a class="btn btn-ghost btn-outline-secondary" href="../../panel">Volver al panel</a>
             </header>
             <main class="content">
                 <?php if ($aviso !== null): ?>

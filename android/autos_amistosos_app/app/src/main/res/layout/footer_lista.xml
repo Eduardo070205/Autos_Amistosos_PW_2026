@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card_bottom" android:minHeight="20dp" android:orientation="vertical">
+    
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Aún no hay registros para mostrar." android:id="@+id/tvVacio" android:gravity="center" android:paddingTop="48dp" android:paddingBottom="48dp" android:textColor="@color/aa_muted" android:textSize="15sp" android:visibility="gone"/>
+    
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:id="@+id/tvNota" android:layout_margin="20dp" android:textColor="@color/aa_muted" android:textSize="14sp" android:visibility="gone"/>
+    
+
+</LinearLayout>

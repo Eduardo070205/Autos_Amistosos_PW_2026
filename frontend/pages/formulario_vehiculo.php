@@ -79,7 +79,7 @@ function escaparVehiculo($valor): string
         <div class="main">
             <header class="topbar">
                 <div class="page-id"><small>ABCC / Vehículos</small><b><?= $titulo ?></b></div>
-                <a class="btn btn-ghost btn-outline-secondary" href="vehiculos.php">Volver a vehículos</a>
+                <a class="btn btn-ghost btn-outline-secondary" href="../../panel/vehiculos">Volver a vehículos</a>
             </header>
             <main class="content">
                 <?php if ($mensaje !== null): ?>

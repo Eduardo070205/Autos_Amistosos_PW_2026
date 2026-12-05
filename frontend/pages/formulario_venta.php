@@ -105,7 +105,7 @@ function escaparVenta(string $valor): string
         <div class="main">
             <header class="topbar">
                 <div class="page-id"><small>ABCC / Ventas</small><b><?= $tituloFormulario ?></b></div>
-                <a class="btn btn-ghost btn-outline-secondary" href="ventas.php">Volver a ventas</a>
+                <a class="btn btn-ghost btn-outline-secondary" href="../../panel/ventas">Volver a ventas</a>
             </header>
             <main class="content">
                 <?php if ($errorEdicion !== null): ?>
@@ -210,7 +210,7 @@ function escaparVenta(string $valor): string
                     </div>
                     <div class="model-actions">
                         <?php if ($editar): ?>
-                            <a class="btn btn-ghost btn-outline-secondary" href="ventas.php">Cancelar</a>
+                            <a class="btn btn-ghost btn-outline-secondary" href="../../panel/ventas">Cancelar</a>
                         <?php else: ?>
                             <button class="btn btn-ghost btn-outline-secondary" type="reset">Limpiar formulario</button>
                         <?php endif; ?>

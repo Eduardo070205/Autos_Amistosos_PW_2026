@@ -47,23 +47,23 @@ if ($nombreSesionMenu !== '') {
             <nav class="nav-group nav flex-column" aria-label="General">
                 <p class="nav-title">General</p>
 
-                <a class="nav-link<?= $moduloActivo === 'panel' ? ' active' : '' ?>" href="panel.php"<?= $moduloActivo === 'panel' ? ' aria-current="page"' : '' ?>>
+                <a class="nav-link<?= $moduloActivo === 'panel' ? ' active' : '' ?>" href="../../panel"<?= $moduloActivo === 'panel' ? ' aria-current="page"' : '' ?>>
                     <i class="fa-solid fa-table-columns fa-fw" aria-hidden="true"></i>
                     Panel principal
                 </a>
-                <a class="nav-link<?= $moduloActivo === 'modelos' ? ' active' : '' ?>" href="modelos.php"<?= $moduloActivo === 'modelos' ? ' aria-current="location"' : '' ?>>
+                <a class="nav-link<?= $moduloActivo === 'modelos' ? ' active' : '' ?>" href="../../panel/modelos"<?= $moduloActivo === 'modelos' ? ' aria-current="location"' : '' ?>>
                     <i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>
                     Modelos
 
                 </a>
-                <a class="nav-link<?= $moduloActivo === 'vehiculos' ? ' active' : '' ?>" href="vehiculos.php"<?= $moduloActivo === 'inventario' ? ' aria-current="location"' : '' ?>>
+                <a class="nav-link<?= $moduloActivo === 'vehiculos' ? ' active' : '' ?>" href="../../panel/vehiculos"<?= $moduloActivo === 'inventario' ? ' aria-current="location"' : '' ?>>
                     <i class="fa-solid fa-car-side fa-fw" aria-hidden="true"></i>
                     Vehículos
                     <?php if ($vehiculosDisponibles !== null): ?>
                         <span class="badge" title="Vehículos disponibles"><?= $vehiculosDisponibles ?></span>
                     <?php endif; ?>
                 </a>
-                <a class="nav-link<?= $moduloActivo === 'ventas' ? ' active' : '' ?>" href="ventas.php"<?= $moduloActivo === 'ventas' ? ' aria-current="location"' : '' ?>>
+                <a class="nav-link<?= $moduloActivo === 'ventas' ? ' active' : '' ?>" href="../../panel/ventas"<?= $moduloActivo === 'ventas' ? ' aria-current="location"' : '' ?>>
                     <i class="fa-solid fa-receipt fa-fw" aria-hidden="true"></i>
                     Ventas
                 </a>

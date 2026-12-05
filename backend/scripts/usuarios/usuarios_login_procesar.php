@@ -14,7 +14,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 session_start();
 
-$destino = '../../../frontend/pages/login.php';
+$destino = '../../../login';
 $errorCaptcha = validarRecaptcha($_POST['g-recaptcha-response'] ?? null);
 if ($errorCaptcha !== null) {
     $_SESSION['error_login'] = $errorCaptcha;
@@ -51,7 +51,7 @@ try {
         unset($_SESSION['error_login'], $_SESSION['id_usuario'], $_SESSION['nombre_usuario']);
 
         $destino = in_array($rol, ['Administrador', 'Empleado'], true)
-            ? '../../../frontend/pages/panel.php'
+            ? '../../../panel'
             : '../../../index.html';
         $error = null;
     }

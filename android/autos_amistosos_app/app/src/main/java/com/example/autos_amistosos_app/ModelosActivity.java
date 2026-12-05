@@ -10,7 +10,10 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.ConcatAdapter;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.autos_amistosos_app.Adapter.VistaAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,15 +30,23 @@ public class ModelosActivity extends BaseActivity {
         setContentView(R.layout.activity_modelos);
         configurarMenu();
 
-        tvVacio = findViewById(R.id.tvVacio);
-        tvResultados = findViewById(R.id.tvResultados);
+        // El encabezado (título, botón, filtros) y el pie son filas de la MISMA lista,
+        // así el RecyclerView es lo único que se desplaza y las filas se crean de forma perezosa.
+        RecyclerView rv = findViewById(R.id.rvModelos);
+        View header = getLayoutInflater().inflate(R.layout.header_modelos, rv, false);
+        View footer = getLayoutInflater().inflate(R.layout.footer_lista, rv, false);
+        tvVacio = footer.findViewById(R.id.tvVacio);
+        tvResultados = header.findViewById(R.id.tvResultados);
+        TextView tvNota = footer.findViewById(R.id.tvNota);
+        tvNota.setText("Modelos registrados en la base de datos.");
+        tvNota.setVisibility(View.VISIBLE);
 
         findViewById(R.id.btnVolverPanel).setOnClickListener(v -> irA(PanelActivity.class));
-        findViewById(R.id.btnAgregarModelo).setOnClickListener(v ->
+        header.findViewById(R.id.btnAgregarModelo).setOnClickListener(v ->
                 startActivity(new Intent(this, FormModelosActivity.class)));
 
-        EditText etFiltro = findViewById(R.id.etFiltroValor);
-        findViewById(R.id.btnLimpiarFiltro).setOnClickListener(v -> etFiltro.setText(""));
+        EditText etFiltro = header.findViewById(R.id.etFiltroValor);
+        header.findViewById(R.id.btnLimpiarFiltro).setOnClickListener(v -> etFiltro.setText(""));
         // TODO: filtrar la lista con spBuscarPor + etFiltroValor (filtro_catalogo.js)
 
         adapter = new ModeloAdapter(modelos, new ModeloAdapter.Acciones() {
@@ -43,7 +54,7 @@ public class ModelosActivity extends BaseActivity {
             @Override public void modificar(Modelo m)  { abrirFormulario(m); }
             @Override public void eliminar(Modelo m)   { confirmarEliminar(m); }
         });
-        ((RecyclerView) findViewById(R.id.rvModelos)).setAdapter(adapter);
+        rv.setAdapter(new ConcatAdapter(new VistaAdapter(header), adapter, new VistaAdapter(footer)));
     }
 
     @Override

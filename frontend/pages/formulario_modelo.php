@@ -80,7 +80,7 @@ function escapar($valor): string {
         <div class="main">
             <header class="topbar">
                 <div class="page-id"><small>ABCC / Modelos</small><b><?= escapar($titulo) ?></b></div>
-                <a class="btn btn-ghost btn-outline-secondary" href="modelos.php">Volver a modelos</a>
+                <a class="btn btn-ghost btn-outline-secondary" href="../../panel/modelos">Volver a modelos</a>
             </header>
             <main class="content">
                 <?php if ($correcto): ?>

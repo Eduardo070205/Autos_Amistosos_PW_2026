@@ -9,6 +9,7 @@ unset($_SESSION[$claveRegistro]);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php require_once __DIR__ . '/url_base.php'; ?><base href="<?= htmlspecialchars(obtenerBaseFrontend(), ENT_QUOTES, 'UTF-8') ?>">
     <title>Crear cuenta — Autos Amistosos</title>
     <meta name="description" content="Crea tu cuenta de cliente en Autos Amistosos.">
     <link rel="icon" type="image/png" href="../images/logo.png">
@@ -89,7 +90,7 @@ unset($_SESSION[$claveRegistro]);
                     <button type="submit" class="btn btn-primary">Crear cuenta</button>
                 </form>
 
-                <p class="login-line">¿Ya tienes cuenta? <a href="login.php">Inicia sesión</a></p>
+                <p class="login-line">¿Ya tienes cuenta? <a href="../../login">Inicia sesión</a></p>
             </section>
 
         </div>

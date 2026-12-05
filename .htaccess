@@ -1,0 +1,17 @@
+Options -MultiViews
+RewriteEngine On
+
+# El proyecto se sirve desde /proyecto_final_beta en XAMPP.
+RewriteBase /proyecto_final_beta/
+
+# Conserva archivos y directorios existentes (CSS, JS, imágenes, API y scripts).
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [END]
+
+RewriteRule ^login/?$ frontend/pages/login.php [END,QSA]
+RewriteRule ^registro/?$ frontend/pages/registro.php [END,QSA]
+RewriteRule ^panel/?$ frontend/pages/panel.php [END,QSA]
+RewriteRule ^panel/modelos/?$ frontend/pages/modelos.php [END,QSA]
+RewriteRule ^panel/vehiculos/?$ frontend/pages/vehiculos.php [END,QSA]
+RewriteRule ^panel/ventas/?$ frontend/pages/ventas.php [END,QSA]

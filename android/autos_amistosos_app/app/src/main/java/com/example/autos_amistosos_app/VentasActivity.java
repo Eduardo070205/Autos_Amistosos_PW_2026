@@ -10,7 +10,10 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.ConcatAdapter;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.autos_amistosos_app.Adapter.VistaAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,19 +31,24 @@ public class VentasActivity extends BaseActivity {
         setContentView(R.layout.activity_ventas);
         configurarMenu();
 
-        tvVacio = findViewById(R.id.tvVacio);
-        tvResultados = findViewById(R.id.tvResultados);
+        // El encabezado (título, botón, filtros) y el pie son filas de la MISMA lista,
+        // así el RecyclerView es lo único que se desplaza y las filas se crean de forma perezosa.
+        RecyclerView rv = findViewById(R.id.rvVentas);
+        View header = getLayoutInflater().inflate(R.layout.header_ventas, rv, false);
+        View footer = getLayoutInflater().inflate(R.layout.footer_lista, rv, false);
+        tvVacio = footer.findViewById(R.id.tvVacio);
+        tvResultados = header.findViewById(R.id.tvResultados);
 
         findViewById(R.id.btnVolverPanel).setOnClickListener(v -> irA(PanelActivity.class));
-        findViewById(R.id.btnRegistrarVenta).setOnClickListener(v ->
+        header.findViewById(R.id.btnRegistrarVenta).setOnClickListener(v ->
                 startActivity(new Intent(this, FormVentasActivity.class)));
 
-        EditText etBuscar = findViewById(R.id.etBuscarVenta);
-        EditText etDesde = findViewById(R.id.etVentaDesde);
-        EditText etHasta = findViewById(R.id.etVentaHasta);
+        EditText etBuscar = header.findViewById(R.id.etBuscarVenta);
+        EditText etDesde = header.findViewById(R.id.etVentaDesde);
+        EditText etHasta = header.findViewById(R.id.etVentaHasta);
         configurarFecha(etDesde);
         configurarFecha(etHasta);
-        findViewById(R.id.btnLimpiarVentas).setOnClickListener(v -> limpiar(etBuscar, etDesde, etHasta));
+        header.findViewById(R.id.btnLimpiarVentas).setOnClickListener(v -> limpiar(etBuscar, etDesde, etHasta));
         // TODO: filtrar la lista por folio/cliente/VIN y por rango de fechas (ventas.js)
 
         adapter = new VentaAdapter(ventas, new VentaAdapter.Acciones() {
@@ -48,7 +56,7 @@ public class VentasActivity extends BaseActivity {
             @Override public void modificar(Venta x) { abrirFormulario(x); }
             @Override public void cancelar(Venta x)  { confirmarCancelacion(x); }
         });
-        ((RecyclerView) findViewById(R.id.rvVentas)).setAdapter(adapter);
+        rv.setAdapter(new ConcatAdapter(new VistaAdapter(header), adapter, new VistaAdapter(footer)));
     }
 
     @Override
