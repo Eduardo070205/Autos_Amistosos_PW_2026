@@ -13,4 +13,16 @@
         <item>Pasajeros</item>
         <item>ID</item>
     </string-array>
+    <string-array name="criterios_vehiculos">
+        <item>Todos</item>
+        <item>ID del vehículo</item>
+        <item>Número de serie</item>
+        <item>ID del modelo</item>
+        <item>Fecha de fabricación</item>
+        <item>Precio</item>
+        <item>Kilometraje</item>
+        <item>Fecha de entrada</item>
+        <item>Tipo</item>
+        <item>Estado</item>
+    </string-array>
 </resources>

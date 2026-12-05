@@ -3,6 +3,7 @@ package com.example.autos_amistosos_app.data.model;
 import com.google.gson.JsonElement;
 
 public class ResultadoResponse {
+    public String id_vehiculo;
     public boolean alta;
     public boolean cambio;
     public int id_modelo;

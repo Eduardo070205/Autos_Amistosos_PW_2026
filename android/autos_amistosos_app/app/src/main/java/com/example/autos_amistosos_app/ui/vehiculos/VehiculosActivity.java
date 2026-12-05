@@ -22,11 +22,43 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import com.example.autos_amistosos_app.data.api.ApiClient;
+import com.example.autos_amistosos_app.data.api.VehiculosApi;
+import com.example.autos_amistosos_app.data.model.VehiculosResponse;
+import com.google.gson.Gson;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+import com.example.autos_amistosos_app.data.model.ResultadoResponse;
+
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
+
 public class VehiculosActivity extends BaseActivity {
 
     private final List<Vehiculo> vehiculos = new ArrayList<>();
     private VehiculoAdapter adapter;
     private TextView tvVacio, tvResultados;
+    private Call<VehiculosResponse> llamadaActual;
+    private Call<ResultadoResponse> llamadaBaja;
+    // Mismo orden que el arreglo criterios_vehiculos
+    private static final String[] CRITERIOS = {
+            "todos", "id_vehiculo", "numero_serie", "id_modelo", "fecha_fabricacion",
+            "precio", "kilometraje", "fecha_entrada", "tipo", "estado"
+    };
+
+    private Spinner spBuscarPor;
+    private EditText etFiltro;
+    private String filtroCriterio = "todos";
+    private String filtroValor = "";
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private Runnable busquedaPendiente;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,9 +78,31 @@ public class VehiculosActivity extends BaseActivity {
         header.findViewById(R.id.btnAgregarVehiculo).setOnClickListener(v ->
                 startActivity(new Intent(this, FormVehiculosActivity.class)));
 
-        EditText etFiltro = header.findViewById(R.id.etFiltroValor);
+        spBuscarPor = header.findViewById(R.id.spBuscarPor);
+        etFiltro = header.findViewById(R.id.etFiltroValor);
+
+        // Solo si NO usaste android:entries en el XML:
+        ArrayAdapter<CharSequence> adapterCriterios = ArrayAdapter.createFromResource(
+                this, R.array.criterios_vehiculos, android.R.layout.simple_spinner_item);
+        adapterCriterios.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spBuscarPor.setAdapter(adapterCriterios);
+
         header.findViewById(R.id.btnLimpiarFiltro).setOnClickListener(v -> etFiltro.setText(""));
-        // TODO: filtrar con spBuscarPor + etFiltroValor (filtro_catalogo.js)
+
+        // Busca solo, medio segundo después de que el usuario deja de escribir
+        etFiltro.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void afterTextChanged(Editable s) { programarBusqueda(); }
+        });
+
+        spBuscarPor.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> p, View v, int pos, long id) {
+                if (!etFiltro.getText().toString().trim().isEmpty()) programarBusqueda();
+            }
+            @Override public void onNothingSelected(AdapterView<?> p) { }
+        });
 
         adapter = new VehiculoAdapter(vehiculos, new VehiculoAdapter.Acciones() {
             @Override public void detalles(Vehiculo x) { mostrarDetalles(x); }
@@ -65,12 +119,55 @@ public class VehiculosActivity extends BaseActivity {
     }
 
     private void cargarVehiculos() {
-        vehiculos.clear();
-        // TODO: pedir los vehículos a tu API (consultarVehiculos).
-        // DATOS DE PRUEBA: bórralos cuando conectes la API.
-        vehiculos.add(new Vehiculo("VH0001", "1HGCM82633A004352", 1, "Nuevo", 389900.0, 0, "Disponible"));
-        vehiculos.add(new Vehiculo("VH0002", "2T1BU4EE9AC123456", 2, "Usado", 245000.0, 48000, "Reservado"));
+        tvResultados.setText("Cargando vehículos…");
+        if (llamadaActual != null) llamadaActual.cancel();
 
+        VehiculosApi api = ApiClient.get(this).create(VehiculosApi.class);
+        llamadaActual = filtroValor.isEmpty() ? api.listar() : api.buscar(filtroCriterio, filtroValor);
+        llamadaActual.enqueue(new Callback<VehiculosResponse>() {
+
+            @Override
+            public void onResponse(@NonNull Call<VehiculosResponse> call, @NonNull Response<VehiculosResponse> r) {
+                if (isFinishing() || isDestroyed()) return;
+
+                if (r.code() == 404) {
+                    mostrarLista(new ArrayList<>());
+                    return;
+                }
+                if (!r.isSuccessful() || r.body() == null || r.body().datos == null) {
+                    String msg = "No se pudieron cargar los vehículos (código " + r.code() + ").";
+                    try {
+                        if (r.errorBody() != null) {
+                            VehiculosResponse e = new Gson().fromJson(r.errorBody().string(), VehiculosResponse.class);
+                            if (e != null && e.error != null) msg = e.error;
+                        }
+                    } catch (Exception ignorada) { }
+                    tvResultados.setText(msg);
+                    return;
+                }
+                mostrarLista(r.body().datos);
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<VehiculosResponse> call, @NonNull Throwable t) {
+                if (call.isCanceled() || isFinishing() || isDestroyed()) return;
+                android.util.Log.e("VEHICULOS", "Fallo de red", t);
+                tvResultados.setText("No se pudo conectar con el servidor.");
+            }
+        });
+    }
+
+    private void mostrarLista(List<VehiculosResponse.VehiculoJson> datos) {
+        vehiculos.clear();
+        for (VehiculosResponse.VehiculoJson j : datos) {
+            vehiculos.add(new Vehiculo(
+                    j.id != null ? j.id : "",
+                    j.serie != null ? j.serie : "",
+                    j.idModelo,
+                    j.tipo != null ? j.tipo : "",
+                    j.precio, j.km,
+                    j.estado != null ? j.estado : ""));
+        }
         adapter.notifyDataSetChanged();
         tvResultados.setText(vehiculos.size() + " vehículos encontrados.");
         tvVacio.setVisibility(vehiculos.isEmpty() ? View.VISIBLE : View.GONE);
@@ -103,18 +200,84 @@ public class VehiculosActivity extends BaseActivity {
         // Se reutiliza el modal de eliminar modelo, cambiando los textos
         Dialog d = crearDialogo(R.layout.dialog_eliminar_modelo);
         ((TextView) d.findViewById(R.id.tvEliminarTitulo)).setText("¿Eliminar vehículo?");
-        ((TextView) d.findViewById(R.id.tvMensajeEliminar)).setText("¿Quieres eliminar este vehículo?");
-        d.findViewById(R.id.btnConfirmarEliminar).setEnabled(true);
+        ((TextView) d.findViewById(R.id.tvMensajeEliminar))
+                .setText("¿Seguro que deseas eliminar el vehículo " + x.id + "?");
+
+        View btnConfirmar = d.findViewById(R.id.btnConfirmarEliminar);
+        TextView tvAviso = d.findViewById(R.id.tvAviso);   // si no existe en tu diálogo, usa Toast
+        btnConfirmar.setEnabled(true);
+
         d.findViewById(R.id.btnCancelarEliminar).setOnClickListener(v -> d.dismiss());
         d.findViewById(R.id.btnCerrarEliminar).setOnClickListener(v -> d.dismiss());
-        d.findViewById(R.id.btnConfirmarEliminar).setOnClickListener(v -> {
-            // TODO: llamar a tu API (vehiculos_bajas_procesar.php) y mostrar tvAviso con el resultado
-            vehiculos.remove(x);   // solo en los datos de prueba
-            adapter.notifyDataSetChanged();
-            tvVacio.setVisibility(vehiculos.isEmpty() ? View.VISIBLE : View.GONE);
-            d.dismiss();
+
+        btnConfirmar.setOnClickListener(v -> {
+            btnConfirmar.setEnabled(false);
+            if (tvAviso != null) tvAviso.setVisibility(View.GONE);
+
+            llamadaBaja = ApiClient.get(this).create(VehiculosApi.class).eliminar(x.id);
+            llamadaBaja.enqueue(new Callback<ResultadoResponse>() {
+
+                @Override
+                public void onResponse(@NonNull Call<ResultadoResponse> call,
+                                       @NonNull Response<ResultadoResponse> r) {
+                    if (isFinishing() || isDestroyed()) return;
+
+                    if (r.isSuccessful()) {
+                        vehiculos.remove(x);
+                        adapter.notifyDataSetChanged();
+                        tvResultados.setText(vehiculos.size() + " vehículos encontrados.");
+                        tvVacio.setVisibility(vehiculos.isEmpty() ? View.VISIBLE : View.GONE);
+                        toast("Vehículo eliminado correctamente.");
+                        d.dismiss();
+                    } else {
+                        btnConfirmar.setEnabled(true);
+                        ResultadoResponse cuerpo = leerErrorBaja(r);
+                        String msg = (cuerpo != null && cuerpo.error != null)
+                                ? cuerpo.error
+                                : "No se pudo eliminar (código " + r.code() + ").";
+                        mostrarAviso(tvAviso, msg);
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ResultadoResponse> call, @NonNull Throwable t) {
+                    if (call.isCanceled() || isFinishing() || isDestroyed()) return;
+                    android.util.Log.e("VEHICULOS", "Fallo de red al eliminar", t);
+                    btnConfirmar.setEnabled(true);
+                    mostrarAviso(tvAviso, "No se pudo conectar con el servidor.");
+                }
+            });
         });
         d.show();
+    }
+
+    private ResultadoResponse leerErrorBaja(Response<ResultadoResponse> r) {
+        try {
+            if (r.errorBody() != null) {
+                return new Gson().fromJson(r.errorBody().string(), ResultadoResponse.class);
+            }
+        } catch (Exception ignorada) { }
+        return null;
+    }
+
+    private void mostrarAviso(TextView tvAviso, String mensaje) {
+        if (tvAviso != null) {
+            tvAviso.setText(mensaje);
+            tvAviso.setVisibility(View.VISIBLE);
+        } else {
+            toast(mensaje);
+        }
+    }
+
+    private void programarBusqueda() {
+        if (busquedaPendiente != null) handler.removeCallbacks(busquedaPendiente);
+        busquedaPendiente = () -> {
+            int pos = spBuscarPor.getSelectedItemPosition();
+            filtroCriterio = (pos >= 0 && pos < CRITERIOS.length) ? CRITERIOS[pos] : "todos";
+            filtroValor = etFiltro.getText().toString().trim();
+            cargarVehiculos();
+        };
+        handler.postDelayed(busquedaPendiente, 500);
     }
 
     // ---------------- modelo de datos ----------------
@@ -186,5 +349,13 @@ public class VehiculosActivity extends BaseActivity {
                 btnEliminar = v.findViewById(R.id.btnEliminar);
             }
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (llamadaActual != null) llamadaActual.cancel();
+        if (llamadaBaja != null) llamadaBaja.cancel();
+        handler.removeCallbacksAndMessages(null);
+        super.onDestroy();
     }
 }
