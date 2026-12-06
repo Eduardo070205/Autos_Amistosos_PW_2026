@@ -122,8 +122,8 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
                         </span>
                         <p class="label">Clientes activos</p>
-                        <p class="value">312</p>
-                        <p class="delta up">▲ 12 <span>altas esta semana</span></p>
+                        <p class="value" id="clientes-activos" aria-live="polite">—</p>
+                        <p class="delta">Total de usuarios con rol Cliente</p>
                     </article>
 
                     <article class="stat-card">
@@ -145,54 +145,20 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
                         </div>
                         <div class="card-body">
                             <figure>
-                                <figcaption class="sr-only">Unidades vendidas por mes, de abril a septiembre de 2026.</figcaption>
-                                <div class="chart" role="img" aria-label="Gráfico de barras de ventas mensuales: abril 28, mayo 34, junio 31, julio 42, agosto 39, septiembre 46 unidades.">
-                                    <div class="gridline" style="top:26px;"><span>50</span></div>
-                                    <div class="gridline" style="top:123px;"><span>25</span></div>
+                                <figcaption class="sr-only" id="ventas-grafica-descripcion">Unidades vendidas por mes durante los últimos seis meses.</figcaption>
+                                <div class="chart" id="ventas-grafica" role="img" aria-labelledby="ventas-grafica-descripcion">
+                                    <div class="gridline" style="top:26px;"><span id="ventas-eje-max">0</span></div>
+                                    <div class="gridline" style="top:123px;"><span id="ventas-eje-medio">0</span></div>
                                     <div class="gridline" style="bottom:0;"><span>0</span></div>
-
-                                    <div class="chart-column">
-                                        <span class="v">28</span>
-                                        <span class="track"><span class="bar" style="height:56%;"></span></span>
-                                    </div>
-                                    <div class="chart-column">
-                                        <span class="v">34</span>
-                                        <span class="track"><span class="bar" style="height:68%;"></span></span>
-                                    </div>
-                                    <div class="chart-column">
-                                        <span class="v">31</span>
-                                        <span class="track"><span class="bar" style="height:62%;"></span></span>
-                                    </div>
-                                    <div class="chart-column">
-                                        <span class="v">42</span>
-                                        <span class="track"><span class="bar" style="height:84%;"></span></span>
-                                    </div>
-                                    <div class="chart-column">
-                                        <span class="v">39</span>
-                                        <span class="track"><span class="bar" style="height:78%;"></span></span>
-                                    </div>
-                                    <div class="chart-column">
-                                        <span class="v">46</span>
-                                        <span class="track"><span class="bar" style="height:92%;"></span></span>
-                                    </div>
                                 </div>
-                                <div class="chart-x" aria-hidden="true">
-                                    <span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span>
-                                </div>
+                                <div class="chart-x" id="ventas-grafica-meses" aria-hidden="true"></div>
                             </figure>
-                            <p class="chart-foot">Promedio del semestre: 36.7 unidades / mes · Mejor mes: septiembre.</p>
+                            <p class="chart-foot" id="ventas-grafica-resumen" aria-live="polite">Cargando unidades vendidas…</p>
 
                             <table class="sr-only table align-middle">
                                 <caption>Ventas por mes (unidades)</caption>
                                 <thead><tr><th>Mes</th><th>Unidades</th></tr></thead>
-                                <tbody>
-                                    <tr><td>Abril</td><td>28</td></tr>
-                                    <tr><td>Mayo</td><td>34</td></tr>
-                                    <tr><td>Junio</td><td>31</td></tr>
-                                    <tr><td>Julio</td><td>42</td></tr>
-                                    <tr><td>Agosto</td><td>39</td></tr>
-                                    <tr><td>Septiembre</td><td>46</td></tr>
-                                </tbody>
+                                <tbody id="ventas-grafica-tabla"></tbody>
                             </table>
                         </div>
                     </div>
@@ -379,6 +345,11 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
         async function cargarIndicadoresPanel() {
             const vehiculos = document.getElementById('vehiculos-disponibles');
             const ventas = document.getElementById('ventas-del-mes');
+            const clientes = document.getElementById('clientes-activos');
+            const grafica = document.getElementById('ventas-grafica');
+            const mesesGrafica = document.getElementById('ventas-grafica-meses');
+            const tablaGrafica = document.getElementById('ventas-grafica-tabla');
+            const resumenGrafica = document.getElementById('ventas-grafica-resumen');
             try {
                 const respuesta = await fetch('../../backend/controllers/panel_api.php', {
                     credentials: 'same-origin',
@@ -388,10 +359,74 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
                 if (!respuesta.ok || !resultado.ok) throw new Error('Error al cargar indicadores');
                 vehiculos.textContent = resultado.datos.vehiculosDisponibles;
                 ventas.textContent = resultado.datos.ventasDelMes;
+                clientes.textContent = resultado.datos.clientesActivos;
+                dibujarGraficaVentas(resultado.datos.ventasUltimosSeisMeses, grafica, mesesGrafica, tablaGrafica, resumenGrafica);
             } catch (error) {
                 vehiculos.textContent = '—';
                 ventas.textContent = '—';
+                clientes.textContent = '—';
+                resumenGrafica.textContent = 'No se pudieron cargar las ventas del periodo.';
             }
+        }
+
+        function dibujarGraficaVentas(datos, grafica, contenedorMeses, cuerpoTabla, resumen) {
+            if (!Array.isArray(datos) || datos.length === 0) {
+                throw new Error('No hay datos de ventas para mostrar');
+            }
+
+            grafica.querySelectorAll('.chart-column').forEach((columna) => columna.remove());
+            contenedorMeses.replaceChildren();
+            cuerpoTabla.replaceChildren();
+
+            const unidadesMaximas = Math.max(...datos.map((dato) => Number(dato.unidades) || 0));
+            const escala = Math.max(1, Math.ceil(unidadesMaximas / 5) * 5);
+            document.getElementById('ventas-eje-max').textContent = escala;
+            document.getElementById('ventas-eje-medio').textContent = Math.round(escala / 2);
+
+            let total = 0;
+            let mejorMes = null;
+            datos.forEach((dato) => {
+                const unidades = Number(dato.unidades) || 0;
+                const [anio, numeroMes] = dato.mes.split('-').map(Number);
+                const fecha = new Date(anio, numeroMes - 1, 15);
+                const nombreMes = new Intl.DateTimeFormat('es-MX', { month: 'short' }).format(fecha);
+                const etiquetaMes = nombreMes.charAt(0).toLocaleUpperCase('es-MX') + nombreMes.slice(1);
+                const columna = document.createElement('div');
+                columna.className = 'chart-column';
+                columna.title = `${etiquetaMes} ${anio}: ${unidades} unidades`;
+
+                const valor = document.createElement('span');
+                valor.className = 'v';
+                valor.textContent = unidades;
+                const track = document.createElement('span');
+                track.className = 'track';
+                const barra = document.createElement('span');
+                barra.className = 'bar';
+                barra.style.height = `${unidades / escala * 100}%`;
+                track.append(barra);
+                columna.append(valor, track);
+                grafica.append(columna);
+
+                const etiqueta = document.createElement('span');
+                etiqueta.textContent = etiquetaMes;
+                contenedorMeses.append(etiqueta);
+
+                const fila = cuerpoTabla.insertRow();
+                fila.insertCell().textContent = `${etiquetaMes} ${anio}`;
+                fila.insertCell().textContent = unidades;
+
+                total += unidades;
+                if (unidades > 0 && (mejorMes === null || unidades > mejorMes.unidades)) {
+                    mejorMes = { etiqueta: `${etiquetaMes} ${anio}`, unidades };
+                }
+            });
+
+            const promedio = (total / datos.length).toFixed(1);
+            resumen.textContent = mejorMes === null
+                ? `Promedio del periodo: ${promedio} unidades por mes. Sin ventas registradas.`
+                : `Promedio del periodo: ${promedio} unidades por mes · Mejor mes: ${mejorMes.etiqueta} (${mejorMes.unidades}).`;
+            document.getElementById('ventas-grafica-descripcion').textContent =
+                `Unidades vendidas por mes durante los últimos seis meses: ${datos.map((dato) => `${dato.mes}: ${dato.unidades}`).join(', ')}.`;
         }
 
         cargarIndicadoresPanel();

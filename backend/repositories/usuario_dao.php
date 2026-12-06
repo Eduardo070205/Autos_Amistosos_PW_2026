@@ -78,6 +78,18 @@ class UsuarioDAO implements UsuarioLectura, UsuarioEscritura
         return $stmt->fetchColumn();
     }
 
+    public function contarClientes(): int
+    {
+        $stmt = $this->conexion->prepare(
+            'SELECT COUNT(*) FROM users u
+             INNER JOIN roles r ON r.ID_Rol = u.ID_Rol
+             WHERE r.Rol = ?'
+        );
+        $stmt->execute(['Cliente']);
+
+        return (int) $stmt->fetchColumn();
+    }
+
     public function consultarIdRol(string $rol): int|false
     {
         $stmt = $this->conexion->prepare('SELECT ID_Rol FROM roles WHERE Rol = ?');

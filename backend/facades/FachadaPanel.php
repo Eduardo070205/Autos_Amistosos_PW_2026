@@ -24,7 +24,7 @@ final class FachadaPanel
         return $this->usuarios->consultarRolUsuario($idUsuario);
     }
 
-    /** @return array{ventasDelMes: int, vehiculosDisponibles: int} */
+    /** @return array{ventasDelMes: int, vehiculosDisponibles: int, clientesActivos: int, ventasUltimosSeisMeses: list<array{mes: string, unidades: int}>} */
     public function obtenerIndicadoresPanel(DateTimeImmutable $fecha): array
     {
         return [
@@ -33,6 +33,8 @@ final class FachadaPanel
                 (int) $fecha->format('n')
             ),
             'vehiculosDisponibles' => $this->vehiculos->contarVehiculosDisponibles(),
+            'clientesActivos' => $this->usuarios->contarClientes(),
+            'ventasUltimosSeisMeses' => $this->ventas->consultarUnidadesVendidasUltimosSeisMeses($fecha),
         ];
     }
 }

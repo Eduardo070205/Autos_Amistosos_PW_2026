@@ -180,4 +180,35 @@ class VentaDAO implements VentaEscritura, VentaLectura
 
         return (int) $stmt->fetchColumn();
     }
+
+    /** @return list<array{mes: string, unidades: int}> */
+    public function consultarUnidadesVendidasUltimosSeisMeses(DateTimeImmutable $fecha): array
+    {
+        $inicio = $fecha->modify('first day of this month')->modify('-5 months');
+        $fin = $fecha->modify('first day of next month');
+
+        $stmt = $this->conexion->prepare(
+            "SELECT DATE_FORMAT(Fecha_Venta, '%Y-%m') AS mes, COUNT(*) AS unidades
+             FROM ventas
+             WHERE Fecha_Venta >= ? AND Fecha_Venta < ? AND Estado_Venta = 'Activa'
+             GROUP BY DATE_FORMAT(Fecha_Venta, '%Y-%m')
+             ORDER BY mes"
+        );
+        $stmt->execute([$inicio->format('Y-m-d'), $fin->format('Y-m-d')]);
+        $totales = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $fila) {
+            $totales[$fila['mes']] = (int) $fila['unidades'];
+        }
+
+        $resultado = [];
+        for ($mes = $inicio; $mes < $fin; $mes = $mes->modify('+1 month')) {
+            $periodo = $mes->format('Y-m');
+            $resultado[] = [
+                'mes' => $periodo,
+                'unidades' => $totales[$periodo] ?? 0,
+            ];
+        }
+
+        return $resultado;
+    }
 }

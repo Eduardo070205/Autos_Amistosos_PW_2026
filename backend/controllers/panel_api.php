@@ -36,7 +36,7 @@ try {
     $hoy = new DateTimeImmutable('now', new DateTimeZone('America/Mexico_City'));
     echo json_encode(['ok' => true, 'datos' => $panel->obtenerIndicadoresPanel($hoy)]);
 } catch (PDOException $e) {
-    error_log('Error al cargar indicadores del panel: ' . $e->getCode());
+    error_log('Error al cargar indicadores del panel: ' . $e->getMessage());
     http_response_code(500);
     echo json_encode(['ok' => false, 'mensaje' => 'No se pudieron cargar los indicadores.']);
 }
