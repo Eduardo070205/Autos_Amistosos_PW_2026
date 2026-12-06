@@ -62,8 +62,7 @@
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Autos disponibles" android:layout_marginTop="12dp" android:textColor="@color/aa_muted" android:textSize="12.8sp" android:textStyle="bold"/>
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:id="@+id/tvVehiculosDisponibles" android:textColor="@color/aa_ink_deep" android:textSize="27sp" android:textStyle="bold"/>
                                 <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
-                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▲ 6" android:textColor="@color/aa_ok" android:textSize="12.5sp" android:textStyle="bold"/>
-                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="nuevas unidades este mes" android:layout_marginStart="4dp" android:textColor="@color/aa_muted" android:textSize="12.5sp" android:textStyle="bold"/>
+
                                 </LinearLayout>
                             </LinearLayout>
                         </FrameLayout>
@@ -76,8 +75,7 @@
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ventas del mes" android:layout_marginTop="12dp" android:textColor="@color/aa_muted" android:textSize="12.8sp" android:textStyle="bold"/>
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:id="@+id/tvVentasMes" android:textColor="@color/aa_ink_deep" android:textSize="27sp" android:textStyle="bold"/>
                                 <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
-                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▲ 18%" android:textColor="@color/aa_ok" android:textSize="12.5sp" android:textStyle="bold"/>
-                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="vs. agosto" android:layout_marginStart="4dp" android:textColor="@color/aa_muted" android:textSize="12.5sp" android:textStyle="bold"/>
+
                                 </LinearLayout>
                             </LinearLayout>
                         </FrameLayout>
@@ -88,10 +86,9 @@
                             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="22dp" android:paddingTop="18dp" android:paddingEnd="18dp" android:paddingBottom="16dp">
                                 <ImageView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/bg_icon_square" android:importantForAccessibility="no" android:padding="10dp" android:src="@drawable/ic_user" app:tint="@color/aa_gold_dark"/>
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Clientes activos" android:layout_marginTop="12dp" android:textColor="@color/aa_muted" android:textSize="12.8sp" android:textStyle="bold"/>
-                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="312" android:textColor="@color/aa_ink_deep" android:textSize="27sp" android:textStyle="bold"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:id="@+id/tvClientesActivos" android:textColor="@color/aa_ink_deep" android:textSize="27sp" android:textStyle="bold"/>
                                 <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
-                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▲ 12" android:textColor="@color/aa_ok" android:textSize="12.5sp" android:textStyle="bold"/>
-                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="altas esta semana" android:layout_marginStart="4dp" android:textColor="@color/aa_muted" android:textSize="12.5sp" android:textStyle="bold"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Usuarios con rol Cliente" android:layout_marginStart="4dp" android:textColor="@color/aa_muted" android:textSize="12.5sp" android:textStyle="bold"/>
                                 </LinearLayout>
                             </LinearLayout>
                         </FrameLayout>
@@ -119,14 +116,14 @@
                         </LinearLayout>
                         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/aa_line"/>
                         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-                            <FrameLayout android:layout_width="match_parent" android:layout_height="220dp" android:contentDescription="Gráfico de barras de ventas mensuales: abril 28, mayo 34, junio 31, julio 42, agosto 39, septiembre 46 unidades.">
+                            <FrameLayout android:layout_width="match_parent" android:layout_height="220dp" android:id="@+id/chartVentas" android:contentDescription="Gráfico de unidades vendidas durante los últimos seis meses.">
                                 <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="26dp" android:background="@color/aa_line"/>
                                 <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="123dp" android:background="@color/aa_line"/>
                                 <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_gravity="bottom" android:background="@color/aa_line"/>
-                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="50" android:background="@color/aa_white" android:paddingEnd="6dp" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:layout_marginTop="17dp"/>
-                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="25" android:background="@color/aa_white" android:paddingEnd="6dp" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:layout_marginTop="114dp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="50" android:id="@+id/tvChartMax" android:background="@color/aa_white" android:paddingEnd="6dp" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:layout_marginTop="17dp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="25" android:id="@+id/tvChartMid" android:background="@color/aa_white" android:paddingEnd="6dp" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:layout_marginTop="114dp"/>
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:background="@color/aa_white" android:paddingEnd="6dp" android:textColor="@color/aa_muted" android:textSize="10.5sp" android:layout_gravity="bottom" android:layout_marginBottom="1dp"/>
-                                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal">
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/chartColumns" android:orientation="horizontal">
                                     <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="7dp" android:layout_marginEnd="7dp" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical">
                                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="28" android:layout_marginBottom="6dp" android:textColor="@color/aa_ink_deep" android:textSize="11.5sp" android:textStyle="bold"/>
                                         <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:weightSum="100">
@@ -171,7 +168,7 @@
                                     </LinearLayout>
                                 </LinearLayout>
                             </FrameLayout>
-                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/chartMonths" android:layout_marginTop="8dp" android:orientation="horizontal">
                                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Abr" android:layout_marginStart="7dp" android:layout_marginEnd="7dp" android:layout_weight="1" android:gravity="center" android:textColor="@color/aa_muted" android:textSize="11.5sp" android:textStyle="bold"/>
                                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="May" android:layout_marginStart="7dp" android:layout_marginEnd="7dp" android:layout_weight="1" android:gravity="center" android:textColor="@color/aa_muted" android:textSize="11.5sp" android:textStyle="bold"/>
                                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Jun" android:layout_marginStart="7dp" android:layout_marginEnd="7dp" android:layout_weight="1" android:gravity="center" android:textColor="@color/aa_muted" android:textSize="11.5sp" android:textStyle="bold"/>
@@ -179,7 +176,7 @@
                                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Ago" android:layout_marginStart="7dp" android:layout_marginEnd="7dp" android:layout_weight="1" android:gravity="center" android:textColor="@color/aa_muted" android:textSize="11.5sp" android:textStyle="bold"/>
                                 <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Sep" android:layout_marginStart="7dp" android:layout_marginEnd="7dp" android:layout_weight="1" android:gravity="center" android:textColor="@color/aa_muted" android:textSize="11.5sp" android:textStyle="bold"/>
                             </LinearLayout>
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Promedio del semestre: 36.7 unidades / mes · Mejor mes: septiembre." android:layout_marginTop="14dp" android:textColor="@color/aa_muted" android:textSize="12.5sp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Promedio del semestre: 36.7 unidades / mes · Mejor mes: septiembre." android:id="@+id/tvResumenVentas" android:layout_marginTop="14dp" android:textColor="@color/aa_muted" android:textSize="12.5sp"/>
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -246,7 +243,7 @@
                         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/aa_line"/>
                         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
                             <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
-                                <TableLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="560dp">
+                                <TableLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/tableVentasRecientes" android:minWidth="560dp">
                                     <TableRow>
                                         <TextView style="@style/Panel.Th" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Folio" android:textAllCaps="true"/>
                                         <TextView style="@style/Panel.Th" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cliente" android:textAllCaps="true"/>
