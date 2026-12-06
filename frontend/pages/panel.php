@@ -83,13 +83,10 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
                 <div class="page-head">
                     <div>
                         <h1><span id="saludo-panel">Hola</span><?= $nombreSesionHtml === '' ? '' : ', ' . $nombreSesionHtml ?></h1>
-                        <p>Este es el resumen operativo de Autos Amistosos al 3 de septiembre de 2026.</p>
+                        
                     </div>
                     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                        <button class="btn btn-ghost btn-outline-secondary">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-                            Exportar
-                        </button>
+
                         <button class="btn btn-primary">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
                             Registrar venta
@@ -105,7 +102,6 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
                         </span>
                         <p class="label">Autos disponibles</p>
                         <p class="value" id="vehiculos-disponibles" aria-live="polite">—</p>
-                        <p class="delta up">▲ 6 <span>nuevas unidades este mes</span></p>
                     </article>
 
                     <article class="stat-card">
@@ -114,7 +110,7 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
                         </span>
                         <p class="label">Ventas del mes</p>
                         <p class="value" id="ventas-del-mes" aria-live="polite">—</p>
-                        <p class="delta up">▲ 18% <span>vs. agosto</span></p>
+
                     </article>
 
                     <article class="stat-card">
@@ -208,7 +204,7 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
                     <div class="card">
                         <div class="card-head">
                             <h2>Ventas recientes</h2>
-                            <a class="link" href="#">Ver todas</a>
+                            <a class="link" href="../../panel/ventas">Ver todas</a>
                         </div>
                         <div class="card-body">
                             <div class="table-wrap">
@@ -223,47 +219,8 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
                                             <th>Estado</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>AA-1042</td>
-                                            <td><span class="client"><span class="av">MG</span> María González</span></td>
-                                            <td>Toyota Corolla 2026</td>
-                                            <td>02 Sep 2026</td>
-                                            <td class="money">$389,900</td>
-                                            <td><span class="tag ok">Pagada</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td>AA-1041</td>
-                                            <td><span class="client"><span class="av">JR</span> Jorge Ramírez</span></td>
-                                            <td>Mazda CX-5</td>
-                                            <td>01 Sep 2026</td>
-                                            <td class="money">$524,500</td>
-                                            <td><span class="tag pending">Financiada</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td>AA-1040</td>
-                                            <td><span class="client"><span class="av">LM</span> Laura Méndez</span></td>
-                                            <td>Nissan Versa</td>
-                                            <td>31 Ago 2026</td>
-                                            <td class="money">$312,000</td>
-                                            <td><span class="tag ok">Pagada</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td>AA-1039</td>
-                                            <td><span class="client"><span class="av">AS</span> Andrés Salas</span></td>
-                                            <td>Kia Sportage</td>
-                                            <td>30 Ago 2026</td>
-                                            <td class="money">$498,750</td>
-                                            <td><span class="tag late">Pendiente</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td>AA-1038</td>
-                                            <td><span class="client"><span class="av">PR</span> Paola Ruiz</span></td>
-                                            <td>Toyota Hilux</td>
-                                            <td>29 Ago 2026</td>
-                                            <td class="money">$712,300</td>
-                                            <td><span class="tag ok">Pagada</span></td>
-                                        </tr>
+                                    <tbody id="filas-ventas-recientes">
+                                        <tr><td colspan="6">Cargando ventas recientes…</td></tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -350,6 +307,7 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
             const mesesGrafica = document.getElementById('ventas-grafica-meses');
             const tablaGrafica = document.getElementById('ventas-grafica-tabla');
             const resumenGrafica = document.getElementById('ventas-grafica-resumen');
+            const filasVentasRecientes = document.getElementById('filas-ventas-recientes');
             try {
                 const respuesta = await fetch('../../backend/controllers/panel_api.php', {
                     credentials: 'same-origin',
@@ -361,12 +319,73 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
                 ventas.textContent = resultado.datos.ventasDelMes;
                 clientes.textContent = resultado.datos.clientesActivos;
                 dibujarGraficaVentas(resultado.datos.ventasUltimosSeisMeses, grafica, mesesGrafica, tablaGrafica, resumenGrafica);
+                dibujarVentasRecientes(resultado.datos.ventasRecientes, filasVentasRecientes);
             } catch (error) {
                 vehiculos.textContent = '—';
                 ventas.textContent = '—';
                 clientes.textContent = '—';
                 resumenGrafica.textContent = 'No se pudieron cargar las ventas del periodo.';
+                filasVentasRecientes.replaceChildren();
+                const filaError = filasVentasRecientes.insertRow();
+                const celdaError = filaError.insertCell();
+                celdaError.colSpan = 6;
+                celdaError.textContent = 'No se pudieron cargar las ventas recientes.';
             }
+        }
+
+        function dibujarVentasRecientes(ventas, cuerpoTabla) {
+            if (!Array.isArray(ventas)) {
+                throw new Error('La respuesta de ventas recientes no es válida');
+            }
+
+            cuerpoTabla.replaceChildren();
+            if (ventas.length === 0) {
+                const filaVacia = cuerpoTabla.insertRow();
+                const celdaVacia = filaVacia.insertCell();
+                celdaVacia.colSpan = 6;
+                celdaVacia.textContent = 'Aún no hay ventas registradas.';
+                return;
+            }
+
+            const formatoDinero = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+            const formatoFecha = new Intl.DateTimeFormat('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+            ventas.forEach((venta) => {
+                const fila = cuerpoTabla.insertRow();
+                fila.insertCell().textContent = venta.ID_Venta;
+
+                const celdaCliente = fila.insertCell();
+                const cliente = document.createElement('span');
+                cliente.className = 'client';
+                const avatar = document.createElement('span');
+                avatar.className = 'av';
+                avatar.textContent = String(venta.Cliente ?? '').trim().split(/\s+/).slice(0, 2)
+                    .map((parte) => Array.from(parte)[0] ?? '').join('').toLocaleUpperCase('es-MX');
+                cliente.append(avatar, document.createTextNode(venta.Cliente ?? 'Sin nombre'));
+                celdaCliente.append(cliente);
+
+                const celdaVehiculo = fila.insertCell();
+                celdaVehiculo.append(document.createTextNode(venta.Nombre_Modelo ?? ''));
+                const vin = document.createElement('small');
+                vin.className = 'd-block';
+                vin.textContent = venta.Numero_Serie ?? '';
+                celdaVehiculo.append(vin);
+
+                const fechaPartes = String(venta.Fecha_Venta ?? '').slice(0, 10).split('-').map(Number);
+                const fecha = fechaPartes.length === 3 && fechaPartes.every(Number.isFinite)
+                    ? new Date(fechaPartes[0], fechaPartes[1] - 1, fechaPartes[2], 12)
+                    : null;
+                fila.insertCell().textContent = fecha ? formatoFecha.format(fecha) : '—';
+
+                const celdaMonto = fila.insertCell();
+                celdaMonto.className = 'money';
+                celdaMonto.textContent = formatoDinero.format(Number(venta.Precio_Final) || 0);
+
+                const estado = String(venta.Estado_Venta ?? 'Desconocido');
+                const etiquetaEstado = document.createElement('span');
+                etiquetaEstado.className = `tag ${estado === 'Activa' ? 'ok' : 'late'}`;
+                etiquetaEstado.textContent = estado;
+                fila.insertCell().append(etiquetaEstado);
+            });
         }
 
         function dibujarGraficaVentas(datos, grafica, contenedorMeses, cuerpoTabla, resumen) {

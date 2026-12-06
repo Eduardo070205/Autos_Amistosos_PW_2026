@@ -74,6 +74,14 @@ class VentaDAO implements VentaEscritura, VentaLectura
         return $this->conexion->query(self::CONSULTA_VENTAS . self::ORDEN_VENTAS)->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /** @return list<array<string, mixed>> */
+    public function consultarVentasRecientes(): array
+    {
+        return $this->conexion->query(
+            self::CONSULTA_VENTAS . self::ORDEN_VENTAS . ' LIMIT 5'
+        )->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     public function consultarBitacoraVentas(): array
     {
         $stmt = $this->conexion->query(
