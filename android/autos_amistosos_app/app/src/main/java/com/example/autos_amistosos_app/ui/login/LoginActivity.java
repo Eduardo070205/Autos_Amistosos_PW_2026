@@ -17,8 +17,8 @@ import com.example.autos_amistosos_app.R;
 import com.example.autos_amistosos_app.data.api.ApiClient;
 import com.example.autos_amistosos_app.data.sesion.Sesion;
 import com.example.autos_amistosos_app.data.api.AuthApi;
-import com.example.autos_amistosos_app.data.model.LoginRequest;
-import com.example.autos_amistosos_app.data.model.LoginResponse;
+import com.example.autos_amistosos_app.data.model.login.LoginRequest;
+import com.example.autos_amistosos_app.data.model.login.LoginResponse;
 import com.google.gson.Gson;
 
 import retrofit2.Call;

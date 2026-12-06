@@ -22,11 +22,32 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import com.example.autos_amistosos_app.data.api.ApiClient;
+import com.example.autos_amistosos_app.data.api.VentasApi;
+import com.example.autos_amistosos_app.data.model.ventas.VentasResponse;
+import com.google.gson.Gson;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+import com.example.autos_amistosos_app.data.model.base.ResultadoResponse;
+
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Editable;
+import android.text.TextWatcher;
+
 public class VentasActivity extends BaseActivity {
 
     private final List<Venta> ventas = new ArrayList<>();
     private VentaAdapter adapter;
     private TextView tvVacio, tvResultados;
+    private Call<VentasResponse> llamadaActual;
+    private Call<ResultadoResponse> llamadaBaja;
+    private EditText etBuscar, etDesde, etHasta;
+    private String filtroTexto = "", filtroDesde = "", filtroHasta = "";
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private Runnable busquedaPendiente;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,13 +67,21 @@ public class VentasActivity extends BaseActivity {
         header.findViewById(R.id.btnRegistrarVenta).setOnClickListener(v ->
                 startActivity(new Intent(this, FormVentasActivity.class)));
 
-        EditText etBuscar = header.findViewById(R.id.etBuscarVenta);
-        EditText etDesde = header.findViewById(R.id.etVentaDesde);
-        EditText etHasta = header.findViewById(R.id.etVentaHasta);
+        etBuscar = header.findViewById(R.id.etBuscarVenta);
+        etDesde = header.findViewById(R.id.etVentaDesde);
+        etHasta = header.findViewById(R.id.etVentaHasta);
         configurarFecha(etDesde);
         configurarFecha(etHasta);
         header.findViewById(R.id.btnLimpiarVentas).setOnClickListener(v -> limpiar(etBuscar, etDesde, etHasta));
-        // TODO: filtrar la lista por folio/cliente/VIN y por rango de fechas (ventas.js)
+
+        TextWatcher watcher = new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void afterTextChanged(Editable s) { programarBusqueda(); }
+        };
+        etBuscar.addTextChangedListener(watcher);
+        etDesde.addTextChangedListener(watcher);
+        etHasta.addTextChangedListener(watcher);
 
         adapter = new VentaAdapter(ventas, new VentaAdapter.Acciones() {
             @Override public void detalles(Venta x)  { mostrarDetalles(x); }
@@ -68,19 +97,89 @@ public class VentasActivity extends BaseActivity {
         cargarVentas();
     }
 
-    private void cargarVentas() {
-        ventas.clear();
-        // TODO: pedir las ventas a tu API (consultarVentas).
-        //       Si falla: tvVacio = "No se pudo cargar el historial de ventas." y deshabilitar los filtros.
-        // DATOS DE PRUEBA: bórralos cuando conectes la API.
-        ventas.add(new Venta(1042, "2026-09-02", "María González", "Diana P.", "Corolla",
-                "1HGCM82633A004352", "Efectivo", 389900.0, "Activa"));
-        ventas.add(new Venta(1041, "2026-09-01", "Jorge Ramírez", "Diana P.", "CX-5",
-                "2T1BU4EE9AC123456", "Financiamiento", 524500.0, "Cancelada"));
+    private void programarBusqueda() {
+        if (busquedaPendiente != null) handler.removeCallbacks(busquedaPendiente);
+        busquedaPendiente = () -> {
+            filtroTexto = etBuscar.getText().toString().trim();
+            filtroDesde = etDesde.getText().toString().trim();
+            filtroHasta = etHasta.getText().toString().trim();
 
+            // Se valida aquí para no gastar una petición que la API rechazaría con 400
+            if (!filtroDesde.isEmpty() && !filtroHasta.isEmpty() && filtroDesde.compareTo(filtroHasta) > 0) {
+                tvResultados.setText("La fecha \"desde\" no puede ser mayor que \"hasta\".");
+                return;
+            }
+            cargarVentas();
+        };
+        handler.postDelayed(busquedaPendiente, 500);
+    }
+
+
+
+    private void cargarVentas() {
+        tvResultados.setText("Cargando ventas…");
+        if (llamadaActual != null) llamadaActual.cancel();
+
+        llamadaActual = ApiClient.get(this).create(VentasApi.class).filtrar(
+                filtroTexto.isEmpty() ? null : filtroTexto,
+                filtroDesde.isEmpty() ? null : filtroDesde,
+                filtroHasta.isEmpty() ? null : filtroHasta);
+        llamadaActual.enqueue(new Callback<VentasResponse>() {
+
+            @Override
+            public void onResponse(@NonNull Call<VentasResponse> call, @NonNull Response<VentasResponse> r) {
+                if (isFinishing() || isDestroyed()) return;
+
+                if (r.code() == 404) {
+                    mostrarLista(new ArrayList<>());
+                    return;
+                }
+                if (!r.isSuccessful() || r.body() == null || r.body().datos == null) {
+                    String msg = "No se pudo cargar el historial de ventas (código " + r.code() + ").";
+                    try {
+                        if (r.errorBody() != null) {
+                            VentasResponse e = new Gson().fromJson(r.errorBody().string(), VentasResponse.class);
+                            if (e != null && e.error != null) msg = e.error;
+                        }
+                    } catch (Exception ignorada) { }
+                    tvResultados.setText(msg);
+                    return;
+                }
+                mostrarLista(r.body().datos);
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<VentasResponse> call, @NonNull Throwable t) {
+                if (call.isCanceled() || isFinishing() || isDestroyed()) return;
+                android.util.Log.e("VENTAS", "Fallo de red", t);
+                tvResultados.setText("No se pudo conectar con el servidor.");
+            }
+        });
+    }
+
+    private void mostrarLista(List<VentasResponse.VentaJson> datos) {
+        ventas.clear();
+        for (VentasResponse.VentaJson j : datos) {
+            ventas.add(new Venta(
+                    j.folio,
+                    soloFecha(j.fecha),
+                    j.cliente != null ? j.cliente : "",
+                    j.empleado != null ? j.empleado : "",
+                    j.modelo != null ? j.modelo : "",
+                    j.vin != null ? j.vin : "",
+                    j.formaPago != null ? j.formaPago : "",
+                    j.precioFinal,
+                    j.estado != null ? j.estado : ""));
+        }
         adapter.notifyDataSetChanged();
         tvResultados.setText(ventas.size() + " ventas encontradas.");
         tvVacio.setVisibility(ventas.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    // Si la base devuelve "2026-09-02 00:00:00", se queda con "2026-09-02"
+    private String soloFecha(String s) {
+        if (s == null) return "";
+        return s.length() > 10 ? s.substring(0, 10) : s;
     }
 
     private void abrirFormulario(Venta x) {
@@ -117,15 +216,69 @@ public class VentasActivity extends BaseActivity {
         Dialog d = crearDialogo(R.layout.dialog_cancelar_venta);
         ((TextView) d.findViewById(R.id.tvMensajeCancelarVenta))
                 .setText("¿Seguro que deseas cancelar la venta con folio " + x.folio + "?");
-        d.findViewById(R.id.btnConfirmarBaja).setEnabled(true);   // en la web se habilita con ventas.js
+
+        View btnConfirmar = d.findViewById(R.id.btnConfirmarBaja);
+        TextView tvAviso = null;
+        btnConfirmar.setEnabled(true);
+
         d.findViewById(R.id.btnVolverBaja).setOnClickListener(v -> d.dismiss());
         d.findViewById(R.id.btnCerrarCancelar).setOnClickListener(v -> d.dismiss());
-        d.findViewById(R.id.btnConfirmarBaja).setOnClickListener(v -> {
-            // TODO: llamar a tu API (ventas_bajas_procesar.php) y recargar la lista
-            toast("Conecta la API para cancelar la venta.");
-            d.dismiss();
+
+        btnConfirmar.setOnClickListener(v -> {
+            btnConfirmar.setEnabled(false);
+            if (tvAviso != null) tvAviso.setVisibility(View.GONE);
+
+            llamadaBaja = ApiClient.get(this).create(VentasApi.class).cancelar(x.folio);
+            llamadaBaja.enqueue(new Callback<ResultadoResponse>() {
+
+                @Override
+                public void onResponse(@NonNull Call<ResultadoResponse> call,
+                                       @NonNull Response<ResultadoResponse> r) {
+                    if (isFinishing() || isDestroyed()) return;
+
+                    if (r.isSuccessful()) {
+                        toast("Venta cancelada correctamente.");
+                        d.dismiss();
+                        cargarVentas();   // la venta ahora aparece como "Cancelada"
+                    } else {
+                        btnConfirmar.setEnabled(true);
+                        ResultadoResponse cuerpo = leerErrorBaja(r);
+                        String msg = (cuerpo != null && cuerpo.error != null)
+                                ? cuerpo.error
+                                : "No se pudo cancelar (código " + r.code() + ").";
+                        mostrarAviso(tvAviso, msg);
+                        if (r.code() == 409) cargarVentas();   // ya estaba cancelada: refresca el estado
+                    }
+                }
+
+                @Override
+                public void onFailure(@NonNull Call<ResultadoResponse> call, @NonNull Throwable t) {
+                    if (call.isCanceled() || isFinishing() || isDestroyed()) return;
+                    android.util.Log.e("VENTAS", "Fallo de red al cancelar", t);
+                    btnConfirmar.setEnabled(true);
+                    mostrarAviso(tvAviso, "No se pudo conectar con el servidor.");
+                }
+            });
         });
         d.show();
+    }
+
+    private ResultadoResponse leerErrorBaja(Response<ResultadoResponse> r) {
+        try {
+            if (r.errorBody() != null) {
+                return new Gson().fromJson(r.errorBody().string(), ResultadoResponse.class);
+            }
+        } catch (Exception ignorada) { }
+        return null;
+    }
+
+    private void mostrarAviso(TextView tvAviso, String mensaje) {
+        if (tvAviso != null) {
+            tvAviso.setText(mensaje);
+            tvAviso.setVisibility(View.VISIBLE);
+        } else {
+            toast(mensaje);
+        }
     }
 
     // ---------------- modelo de datos ----------------
@@ -210,5 +363,13 @@ public class VentasActivity extends BaseActivity {
                 btnCancelar = v.findViewById(R.id.btnCancelarVenta);
             }
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (llamadaActual != null) llamadaActual.cancel();
+        if (llamadaBaja != null) llamadaBaja.cancel();
+        handler.removeCallbacksAndMessages(null);
+        super.onDestroy();
     }
 }

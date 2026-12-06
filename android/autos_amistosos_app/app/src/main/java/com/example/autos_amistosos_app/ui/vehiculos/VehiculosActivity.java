@@ -24,13 +24,13 @@ import java.util.Locale;
 
 import com.example.autos_amistosos_app.data.api.ApiClient;
 import com.example.autos_amistosos_app.data.api.VehiculosApi;
-import com.example.autos_amistosos_app.data.model.VehiculosResponse;
+import com.example.autos_amistosos_app.data.model.vehiculos.VehiculosResponse;
 import com.google.gson.Gson;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-import com.example.autos_amistosos_app.data.model.ResultadoResponse;
+import com.example.autos_amistosos_app.data.model.base.ResultadoResponse;
 
 import android.os.Handler;
 import android.os.Looper;

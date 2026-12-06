@@ -1,4 +1,4 @@
-package com.example.autos_amistosos_app.data.model;
+package com.example.autos_amistosos_app.data.model.modelos;
 
 public class ModeloRequest {
     public final String nombre_modelo, fabricante, anio, pais,

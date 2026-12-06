@@ -1,7 +1,7 @@
 package com.example.autos_amistosos_app.data.api;
 
-import com.example.autos_amistosos_app.data.model.LoginRequest;
-import com.example.autos_amistosos_app.data.model.LoginResponse;
+import com.example.autos_amistosos_app.data.model.login.LoginRequest;
+import com.example.autos_amistosos_app.data.model.login.LoginResponse;
 
 import retrofit2.Call;
 import retrofit2.http.Body;

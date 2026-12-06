@@ -1,13 +1,13 @@
 package com.example.autos_amistosos_app.data.api;
 
-import com.example.autos_amistosos_app.data.model.VehiculosResponse;
+import com.example.autos_amistosos_app.data.model.vehiculos.VehiculosResponse;
 import retrofit2.Call;
 import retrofit2.http.GET;
-import com.example.autos_amistosos_app.data.model.ResultadoResponse;
-import com.example.autos_amistosos_app.data.model.VehiculoRequest;
+import com.example.autos_amistosos_app.data.model.base.ResultadoResponse;
+import com.example.autos_amistosos_app.data.model.vehiculos.VehiculoRequest;
 import retrofit2.http.Body;
 import retrofit2.http.POST;
-import com.example.autos_amistosos_app.data.model.VehiculoDetalleResponse;
+import com.example.autos_amistosos_app.data.model.vehiculos.VehiculoDetalleResponse;
 import retrofit2.http.PUT;
 import retrofit2.http.Query;
 import retrofit2.http.DELETE;

@@ -12,16 +12,16 @@ import com.example.autos_amistosos_app.ui.base.BaseActivity;
 import androidx.annotation.NonNull;
 import com.example.autos_amistosos_app.data.api.ApiClient;
 import com.example.autos_amistosos_app.data.api.VehiculosApi;
-import com.example.autos_amistosos_app.data.model.ResultadoResponse;
-import com.example.autos_amistosos_app.data.model.VehiculoRequest;
+import com.example.autos_amistosos_app.data.model.base.ResultadoResponse;
+import com.example.autos_amistosos_app.data.model.vehiculos.VehiculoRequest;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-import android.widget.Spinner;   // si no lo tenías
-import com.example.autos_amistosos_app.data.model.VehiculoDetalleResponse;
+
+import com.example.autos_amistosos_app.data.model.vehiculos.VehiculoDetalleResponse;
 
 /** Alta (sin extras) o edición (con EXTRA_ID de 6 caracteres) de un vehículo. */
 public class FormVehiculosActivity extends BaseActivity {

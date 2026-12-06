@@ -11,8 +11,8 @@ import com.example.autos_amistosos_app.ui.base.BaseActivity;
 import androidx.annotation.NonNull;
 import com.example.autos_amistosos_app.data.api.ApiClient;
 import com.example.autos_amistosos_app.data.api.ModelosApi;
-import com.example.autos_amistosos_app.data.model.ModeloRequest;
-import com.example.autos_amistosos_app.data.model.ResultadoResponse;
+import com.example.autos_amistosos_app.data.model.modelos.ModeloRequest;
+import com.example.autos_amistosos_app.data.model.base.ResultadoResponse;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -20,7 +20,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-import com.example.autos_amistosos_app.data.model.ModeloDetalleResponse;
+import com.example.autos_amistosos_app.data.model.modelos.ModeloDetalleResponse;
 
 /** Alta (sin extras) o modificación (con EXTRA_ID) de un modelo. */
 public class FormModelosActivity extends BaseActivity {

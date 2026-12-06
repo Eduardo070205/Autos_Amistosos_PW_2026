@@ -23,21 +23,19 @@ import java.util.List;
 
 import com.example.autos_amistosos_app.data.api.ApiClient;
 import com.example.autos_amistosos_app.data.api.ModelosApi;
-import com.example.autos_amistosos_app.data.model.ModelosResponse;
+import com.example.autos_amistosos_app.data.model.modelos.ModelosResponse;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-import com.example.autos_amistosos_app.data.model.ResultadoResponse;
+import com.example.autos_amistosos_app.data.model.base.ResultadoResponse;
 import com.google.gson.Gson;
 
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.View;
 import android.widget.AdapterView;
 import android.widget.Spinner;
-import com.google.gson.Gson;
 
 
 public class ModelosActivity extends BaseActivity {

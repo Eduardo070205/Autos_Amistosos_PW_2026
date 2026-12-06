@@ -1,4 +1,4 @@
-package com.example.autos_amistosos_app.data.model;
+package com.example.autos_amistosos_app.data.model.vehiculos;
 
 public class VehiculoRequest {
     public final String id_vehiculo;      // null en modificación: Gson no lo envía

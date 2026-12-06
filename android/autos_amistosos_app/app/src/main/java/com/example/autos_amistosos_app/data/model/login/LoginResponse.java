@@ -1,4 +1,4 @@
-package com.example.autos_amistosos_app.data.model;
+package com.example.autos_amistosos_app.data.model.login;
 
 import com.google.gson.annotations.SerializedName;
 
