@@ -54,6 +54,17 @@ if ($editar) {
 $titulo = $editar ? 'Editar vehículo' : 'Agregar vehículo';
 $procesador = $editar ? 'vehiculos_cambios_procesar.php' : 'vehiculos_altas_procesar.php';
 
+// Cargar el catálogo para que el usuario seleccione un modelo existente.
+$modelos = [];
+try {
+    $modelos = $pdo->query('SELECT ID_Modelo, Nombre_Modelo FROM modelos ORDER BY Nombre_Modelo, ID_Modelo')
+        ->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    error_log('Error al consultar modelos para vehículo: ' . $e->getMessage());
+    $errorGuardado = 'No se pudieron cargar los modelos. Intenta de nuevo.';
+    $disponible = false;
+}
+
 // Escapar los valores al mostrarlos dentro de HTML.
 function escaparVehiculo($valor): string
 {
@@ -72,6 +83,7 @@ function escaparVehiculo($valor): string
     <link rel="stylesheet" href="../vendor/fontawesome/css/solid.min.css">
     <link rel="stylesheet" href="../css/panel.css">
     <link rel="stylesheet" href="../css/agregar_modelo.css">
+    <script src="../js/mayusculas.js" defer></script>
 </head>
 <body>
     <div class="app">
@@ -115,8 +127,15 @@ function escaparVehiculo($valor): string
                                     <small id="serie-ayuda">17 caracteres.</small>
                                 </div>
                                 <div class="model-field">
-                                    <label for="id_modelo" class="form-label">ID del modelo</label>
-                                    <input id="id_modelo" name="id_modelo" class="form-control" type="number" min="1" step="1" required value="<?= escaparVehiculo($datos['id_modelo'] ?? '') ?>">
+                                    <label for="id_modelo" class="form-label">Modelo</label>
+                                    <select id="id_modelo" name="id_modelo" class="form-select" required>
+                                        <option value="" disabled <?= empty($datos['id_modelo']) ? 'selected' : '' ?>>Selecciona un modelo</option>
+                                        <?php foreach ($modelos as $modelo): ?>
+                                            <option value="<?= escaparVehiculo($modelo['ID_Modelo']) ?>" <?= (string) ($datos['id_modelo'] ?? '') === (string) $modelo['ID_Modelo'] ? 'selected' : '' ?>>
+                                                <?= escaparVehiculo($modelo['ID_Modelo'] . ' · ' . $modelo['Nombre_Modelo']) ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
                                 </div>
                                 <div class="model-field">
                                     <label for="fecha_fabricacion" class="form-label">Fecha de fabricación</label>

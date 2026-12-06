@@ -34,8 +34,10 @@
     <link rel="stylesheet" href="../css/agregar_modelo.css">
     <link rel="stylesheet" href="../css/modelos.css">
     <script src="../vendor/umbrella/umbrella.min.js" defer></script>
+    <script src="../vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
     <script src="../../backend/js/filtro_catalogo.js?v=<?= filemtime(__DIR__ . '/../../backend/js/filtro_catalogo.js') ?>" defer></script>
     <script src="../../backend/js/vehiculos.js?v=<?= filemtime(__DIR__ . '/../../backend/js/vehiculos.js') ?>" defer></script>
+    <script src="../js/mayusculas.js" defer></script>
 </head>
 <body>
     <div class="app">
@@ -86,7 +88,7 @@
                                     <tr data-vehiculo="<?= escaparVehiculo(json_encode($vehiculo, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE)) ?>">
                                         <td><?= escaparVehiculo($vehiculo['ID_Vehiculo']) ?></td>
                                         <td><?= escaparVehiculo($vehiculo['Numero_Serie']) ?></td>
-                                        <td><?= escaparVehiculo($vehiculo['ID_Modelo']) ?></td>
+                                        <td><?= escaparVehiculo($vehiculo['Nombre_Modelo']) ?></td>
                                         <td><?= escaparVehiculo($vehiculo['Tipo']) ?></td>
                                         <td>$<?= number_format($vehiculo['Precio'], 2) ?></td>
                                         <td><?= escaparVehiculo($vehiculo['Kilometraje']) ?></td>
@@ -94,10 +96,8 @@
                                         <td>
                                             <button type="button" class="btn btn-sm btn-outline-secondary" data-detalles aria-label="Detalles de <?= escaparVehiculo($vehiculo['ID_Vehiculo']) ?>">Detalles</button>
                                             <a href="formulario_vehiculo.php?id=<?= rawurlencode($vehiculo['ID_Vehiculo']) ?>" class="btn btn-sm btn-outline-primary">Editar</a>
-                                            <form class="d-inline" method="post" action="../../backend/scripts/vehiculos/vehiculos_bajas_procesar.php" onsubmit="return confirm('¿Quieres eliminar este vehículo?')">
-                                                <input type="hidden" name="id" value="<?= escaparVehiculo($vehiculo['ID_Vehiculo']) ?>">
-                                                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
-                                            </form>
+                                            <button type="button" class="btn btn-sm danger-btn" data-bs-toggle="modal" data-bs-target="#eliminar-vehiculo-modal"
+                                                data-id="<?= escaparVehiculo($vehiculo['ID_Vehiculo']) ?>">Eliminar</button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -118,5 +118,26 @@
             <form method="dialog"><button class="btn btn-primary">Cerrar</button></form>
         </div>
     </dialog>
+    <div class="modal fade modal-confirmar-baja" id="eliminar-vehiculo-modal" tabindex="-1" aria-labelledby="eliminar-vehiculo-titulo" aria-describedby="eliminar-vehiculo-mensaje eliminar-vehiculo-advertencia" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="eliminar-vehiculo-titulo">&iquest;Eliminar veh&iacute;culo?</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="eliminar-vehiculo-mensaje"></p>
+                    <p class="text-danger mt-2" id="eliminar-vehiculo-advertencia">Esta acci&oacute;n no se puede deshacer.</p>
+                </div>
+                <form method="post" action="../../backend/scripts/vehiculos/vehiculos_bajas_procesar.php" id="eliminar-vehiculo-form">
+                    <input type="hidden" name="id" id="eliminar-vehiculo-id">
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal" id="cancelar-baja-vehiculo">Cancelar</button>
+                        <button type="submit" class="btn danger-btn" id="confirmar-baja-vehiculo" disabled>S&iacute;, eliminar veh&iacute;culo</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

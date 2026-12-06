@@ -52,6 +52,7 @@ function escaparVenta(string $valor): string
     <link rel="stylesheet" href="../css/ventas.css">
     <script src="../js/ventas.js?v=<?= filemtime(__DIR__ . '/../js/ventas.js') ?>" defer></script>
     <script src="../vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script src="../js/mayusculas.js" defer></script>
 </head>
 <body>
     <div class="app">

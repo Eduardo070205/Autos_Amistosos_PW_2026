@@ -31,6 +31,7 @@
     <script src="../../backend/js/filtro_catalogo.js?v=<?= filemtime(__DIR__ . '/../../backend/js/filtro_catalogo.js') ?>" defer></script>
     <script src="../../backend/js/modelos.js?v=<?= filemtime(__DIR__ . '/../../backend/js/modelos.js') ?>" defer></script>
     <script src="../vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script src="../js/mayusculas.js" defer></script>
 </head>
 <body>
     <div class="app">

@@ -94,10 +94,10 @@
                             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="17 caracteres." android:layout_marginTop="6dp" android:textColor="@color/aa_muted" android:textSize="12.5sp"/>
                             
 
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ID del modelo" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:textColor="@color/aa_ink_deep" android:textSize="13.5sp" android:textStyle="bold"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Modelo" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:textColor="@color/aa_ink_deep" android:textSize="13.5sp" android:textStyle="bold"/>
                             
 
-                            <EditText android:id="@+id/etIdModelo" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="" android:inputType="number" android:maxLength="10" android:maxLines="1" android:background="@drawable/bg_input" android:importantForAutofill="no" android:minHeight="46dp" android:paddingStart="13dp" android:paddingTop="10dp" android:paddingEnd="13dp" android:paddingBottom="10dp" android:textColor="@color/aa_ink" android:textColorHint="@color/aa_placeholder" android:textSize="16sp"/>
+                            <Spinner android:id="@+id/spIdModelo" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="46dp" android:background="@drawable/bg_select_spinner" android:paddingStart="13dp" android:paddingEnd="13dp" android:spinnerMode="dropdown" />
                             
 
                             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fecha de fabricación" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:textColor="@color/aa_ink_deep" android:textSize="13.5sp" android:textStyle="bold"/>

@@ -1,4 +1,5 @@
 Options -MultiViews
+Options -Indexes
 RewriteEngine On
 
 # El proyecto se sirve desde /proyecto_final_beta en XAMPP.

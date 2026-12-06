@@ -60,9 +60,19 @@ class UsuarioServicio
         return new Usuario(
             $datos['id_usuario'],
             trim($datos['usuario'], ' '),
-            trim($datos['email']),
+            $this->hashCorreo(trim($datos['email'])),
             isset($datos['password']) ? sha1($datos['password']) : null,
             $idRol
         );
+    }
+
+    /** Hashea correos nuevos y conserva los hashes ya almacenados al actualizar otros campos. */
+    private function hashCorreo(string $correo): string
+    {
+        if (preg_match('/\A[a-f0-9]{40}\z/i', $correo) === 1) {
+            return strtolower($correo);
+        }
+
+        return sha1(strtolower(trim($correo)));
     }
 }

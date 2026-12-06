@@ -128,9 +128,12 @@ class UsuarioDAO implements UsuarioLectura, UsuarioEscritura
     /** Incluye el valor de Password para la futura verificación de credenciales. */
     public function consultarUsuarioCorreo(string $correo)
     {
-        $sql = 'SELECT ID_User, Nombre_User, Correo, `Password`, ID_Rol FROM users WHERE Correo = ?';
+        $correoNormalizado = strtolower(trim($correo));
+        $sql = 'SELECT ID_User, Nombre_User, Correo, `Password`, ID_Rol FROM users
+            WHERE Correo = ? OR LOWER(TRIM(Correo)) = ?';
         $stmt = $this->conexion->prepare($sql);
-        $stmt->execute([$correo]);
+        // El segundo criterio permite autenticar cuentas antiguas durante la migración.
+        $stmt->execute([sha1($correoNormalizado), $correoNormalizado]);
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
@@ -140,7 +143,7 @@ class UsuarioDAO implements UsuarioLectura, UsuarioEscritura
         $condiciones = [
             'id' => 'ID_User = ?',
             'nombre_usuario' => 'LOCATE(?, Nombre_User) > 0',
-            'correo' => 'Correo = ?',
+            'correo' => 'Correo = ? OR LOWER(TRIM(Correo)) = ?',
             'id_rol' => 'ID_Rol = ?',
         ];
 
@@ -152,7 +155,10 @@ class UsuarioDAO implements UsuarioLectura, UsuarioEscritura
         $sql = "SELECT ID_User, Nombre_User, Correo, ID_Rol
             FROM users WHERE $condicion ORDER BY ID_User DESC";
         $stmt = $this->conexion->prepare($sql);
-        $stmt->execute([$valor]);
+        $parametros = $criterio === 'correo'
+            ? [sha1(strtolower(trim($valor))), strtolower(trim($valor))]
+            : [$valor];
+        $stmt->execute($parametros);
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }

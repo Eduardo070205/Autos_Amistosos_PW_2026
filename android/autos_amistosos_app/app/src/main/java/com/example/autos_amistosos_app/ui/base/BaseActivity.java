@@ -10,6 +10,8 @@ import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.text.InputFilter;
+import android.text.InputType;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -42,6 +44,42 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     protected DrawerLayout drawerLayout;
     protected Sesion sesion;
+
+    @Override
+    public void setContentView(int layoutResID) {
+        super.setContentView(layoutResID);
+        aplicarMayusculas(getWindow().getDecorView());
+    }
+
+    private void aplicarMayusculas(View vista) {
+        if (vista instanceof EditText) {
+            EditText campo = (EditText) vista;
+            int tipo = campo.getInputType();
+            int clase = tipo & InputType.TYPE_MASK_CLASS;
+            int variacion = tipo & InputType.TYPE_MASK_VARIATION;
+            boolean esContrasena = clase == InputType.TYPE_CLASS_TEXT
+                    && (variacion == InputType.TYPE_TEXT_VARIATION_PASSWORD
+                    || variacion == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                    || variacion == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD);
+            if (!esContrasena && clase == InputType.TYPE_CLASS_TEXT) {
+                InputFilter[] filtros = campo.getFilters();
+                for (InputFilter filtro : filtros) {
+                    if (filtro instanceof InputFilter.AllCaps) return;
+                }
+                InputFilter[] nuevos = new InputFilter[filtros.length + 1];
+                System.arraycopy(filtros, 0, nuevos, 0, filtros.length);
+                nuevos[filtros.length] = new InputFilter.AllCaps();
+                campo.setFilters(nuevos);
+            }
+            return;
+        }
+        if (vista instanceof ViewGroup) {
+            ViewGroup grupo = (ViewGroup) vista;
+            for (int i = 0; i < grupo.getChildCount(); i++) {
+                aplicarMayusculas(grupo.getChildAt(i));
+            }
+        }
+    }
 
     /** Llamar en onCreate DESPUÉS de setContentView(). */
     protected void configurarMenu() {

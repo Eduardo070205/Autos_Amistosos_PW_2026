@@ -1,5 +1,6 @@
 <?php
 $moduloActivo = $moduloActivo ?? null;
+$inventarioActivo = in_array($moduloActivo, ['vehiculos', 'inventario'], true);
 require_once __DIR__ . '/../../backend/repositories/vehiculo_dao.php';
 require_once __DIR__ . '/../../backend/repositories/usuario_dao.php';
 require_once __DIR__ . '/../../backend/services/jwt_servicio.php';
@@ -56,7 +57,7 @@ if ($nombreSesionMenu !== '') {
                     Modelos
 
                 </a>
-                <a class="nav-link<?= $moduloActivo === 'vehiculos' ? ' active' : '' ?>" href="../../panel/vehiculos"<?= $moduloActivo === 'inventario' ? ' aria-current="location"' : '' ?>>
+                <a class="nav-link<?= $inventarioActivo ? ' active' : '' ?>" href="../../panel/vehiculos"<?= $inventarioActivo ? ' aria-current="location"' : '' ?>>
                     <i class="fa-solid fa-car-side fa-fw" aria-hidden="true"></i>
                     Vehículos
                     <?php if ($vehiculosDisponibles !== null): ?>

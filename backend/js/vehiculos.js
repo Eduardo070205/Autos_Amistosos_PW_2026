@@ -51,6 +51,33 @@ vehicleEntries.forEach(({element, data}) => {
     });
 });
 
+const modalBajaVehiculo = document.getElementById('eliminar-vehiculo-modal');
+const idBajaVehiculo = document.getElementById('eliminar-vehiculo-id');
+const confirmarBajaVehiculo = document.getElementById('confirmar-baja-vehiculo');
+const idVehiculoValido = () => /^[A-Za-z0-9]{6}$/.test(idBajaVehiculo.value);
+
+modalBajaVehiculo.addEventListener('show.bs.modal', event => {
+    idBajaVehiculo.value = event.relatedTarget?.dataset.id ?? '';
+    confirmarBajaVehiculo.disabled = !idVehiculoValido();
+    document.getElementById('eliminar-vehiculo-mensaje').textContent = idVehiculoValido()
+        ? `\u00bfQuieres eliminar el veh\u00edculo ${idBajaVehiculo.value}?`
+        : 'Selecciona un vehiculo para eliminar.';
+});
+modalBajaVehiculo.addEventListener('shown.bs.modal', () => {
+    document.getElementById('cancelar-baja-vehiculo').focus();
+});
+modalBajaVehiculo.addEventListener('hidden.bs.modal', () => {
+    idBajaVehiculo.value = '';
+    confirmarBajaVehiculo.disabled = true;
+});
+document.getElementById('eliminar-vehiculo-form').addEventListener('submit', event => {
+    if (!idVehiculoValido() || confirmarBajaVehiculo.disabled) {
+        event.preventDefault();
+    } else {
+        confirmarBajaVehiculo.disabled = true;
+    }
+});
+
 // Request filtered vehicle rows from the API and apply them to the table.
 const filtroCampoVehiculo = document.getElementById('buscar-por');
 const filtroValorVehiculo = document.getElementById('filter-container');

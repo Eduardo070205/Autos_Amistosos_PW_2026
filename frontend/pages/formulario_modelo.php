@@ -73,6 +73,7 @@ function escapar($valor): string {
     <link rel="stylesheet" href="../css/panel.css">
     <link rel="stylesheet" href="../css/agregar_modelo.css">
     <script src="../vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script src="../js/mayusculas.js" defer></script>
 </head>
 <body>
     <div class="app">

@@ -96,7 +96,9 @@ class VehiculoDAO implements VehiculoEscritura, VehiculoLectura
 
     public function consultarVehiculos(): array
     {
-        $sql = 'SELECT * FROM vehiculos';
+        $sql = 'SELECT vehiculo.*, modelo.Nombre_Modelo
+            FROM vehiculos AS vehiculo
+            INNER JOIN modelos AS modelo ON modelo.ID_Modelo = vehiculo.ID_Modelo';
         $stmt = $this->conexion->query($sql);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }

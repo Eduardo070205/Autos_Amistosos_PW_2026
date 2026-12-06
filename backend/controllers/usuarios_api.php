@@ -36,6 +36,12 @@ ejecutarApi(static function (string $metodo): array {
         if ($idRol === false) {
             throw new ErrorApi(409, 'El rol seleccionado no está disponible.');
         }
+        if ($dao->consultarUsuarioID($datos['id_usuario']) !== false) {
+            throw new ErrorApi(409, 'ID de usuario duplicado.');
+        }
+        if ($dao->consultarUsuarioCorreo($datos['email']) !== false) {
+            throw new ErrorApi(409, 'Correo duplicado.');
+        }
         if (!$servicio->agregarUsuario($datos, $idRol)) {
             throw new ErrorApi(500, 'No se pudo registrar el usuario.');
         }
@@ -58,9 +64,24 @@ ejecutarApi(static function (string $metodo): array {
             return [['baja' => true, 'id_usuario' => $id]];
         }
 
+        $correoEnviado = array_key_exists('email', $datos);
         $datos = completarDatosApi($datos, $actual, ['usuario' => 'Nombre_User', 'email' => 'Correo']);
         $datos['id_usuario'] = $id;
-        $errores = validarUsuario($datos, array_key_exists('rol', $datos));
+        $correoSinCambios = hash_equals((string) $actual['Correo'], (string) $datos['email']);
+        $datosValidacion = $datos;
+        if (!$correoEnviado || $correoSinCambios) {
+            // El correo guardado es irreversible; si no cambió, no se vuelve a validar como texto.
+            $datosValidacion['email'] = 'correo-existente@local.invalid';
+        }
+        $errores = validarUsuario($datosValidacion, array_key_exists('rol', $datos));
+        if (!$correoEnviado || $correoSinCambios) {
+            unset($errores['email']);
+        } else {
+            $usuarioCorreo = $dao->consultarUsuarioCorreo($datos['email']);
+            if ($usuarioCorreo !== false && $usuarioCorreo['ID_User'] !== $id) {
+                $errores['email'] = 'Correo duplicado.';
+            }
+        }
         if (!array_key_exists('password', $datos)) {
             unset($errores['password']);
         }

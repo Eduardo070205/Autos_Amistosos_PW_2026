@@ -3,8 +3,11 @@ package com.example.autos_amistosos_app.ui.vehiculos;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.example.autos_amistosos_app.R;
 import com.example.autos_amistosos_app.ui.base.BaseActivity;
@@ -12,7 +15,10 @@ import com.example.autos_amistosos_app.ui.base.BaseActivity;
 import androidx.annotation.NonNull;
 import com.example.autos_amistosos_app.data.api.ApiClient;
 import com.example.autos_amistosos_app.data.api.VehiculosApi;
+import com.example.autos_amistosos_app.data.api.ModelosApi;
+import com.example.autos_amistosos_app.data.model.base.Opcion;
 import com.example.autos_amistosos_app.data.model.base.ResultadoResponse;
+import com.example.autos_amistosos_app.data.model.modelos.ModelosResponse;
 import com.example.autos_amistosos_app.data.model.vehiculos.VehiculoRequest;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -30,12 +36,16 @@ public class FormVehiculosActivity extends BaseActivity {
 
     private String idVehiculo;      // null = alta
     private boolean esCambio;
-    private EditText etId, etSerie, etIdModelo, etFechaFab, etPrecio, etKm, etFechaEntrada;
-    private Spinner spTipo, spEstado;
+    private EditText etId, etSerie, etFechaFab, etPrecio, etKm, etFechaEntrada;
+    private Spinner spIdModelo, spTipo, spEstado;
     private TextView tvErrorGuardado;
     private Call<ResultadoResponse> llamadaActual;
     private View btnGuardar;
     private Call<VehiculoDetalleResponse> llamadaCarga;
+    private Call<ModelosResponse> llamadaModelos;
+    private String idModeloPendiente;
+    private boolean modelosCargados;
+    private boolean vehiculoCargado;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,7 +62,7 @@ public class FormVehiculosActivity extends BaseActivity {
 
         etId = findViewById(R.id.etIdVehiculo);
         etSerie = findViewById(R.id.etNumeroSerie);
-        etIdModelo = findViewById(R.id.etIdModelo);
+        spIdModelo = findViewById(R.id.spIdModelo);
         etFechaFab = findViewById(R.id.etFechaFabricacion);
         etPrecio = findViewById(R.id.etPrecio);
         etKm = findViewById(R.id.etKilometraje);
@@ -68,6 +78,8 @@ public class FormVehiculosActivity extends BaseActivity {
         findViewById(R.id.btnRestablecer).setOnClickListener(v -> restablecer());
         btnGuardar = findViewById(R.id.btnGuardarVehiculo);
         btnGuardar.setOnClickListener(v -> guardar());
+        btnGuardar.setEnabled(false);
+        cargarModelos();
 
         if (esCambio) {
             etId.setText(idVehiculo);
@@ -96,14 +108,16 @@ public class FormVehiculosActivity extends BaseActivity {
 
                 VehiculoDetalleResponse.Vehiculo v = r.body().datos;
                 etSerie.setText(valor(v.serie));
-                etIdModelo.setText(valor(v.idModelo));
+                idModeloPendiente = v.idModelo;
+                if (modelosCargados) seleccionarPorId(spIdModelo, idModeloPendiente);
                 etFechaFab.setText(soloFecha(v.fechaFab));
                 etPrecio.setText(valor(v.precio));
                 etKm.setText(valor(v.km));
                 etFechaEntrada.setText(soloFecha(v.fechaEntrada));
                 seleccionar(spTipo, v.tipo);
                 seleccionar(spEstado, v.estado);
-                btnGuardar.setEnabled(true);
+                vehiculoCargado = true;
+                btnGuardar.setEnabled(modelosCargados);
             }
 
             @Override
@@ -114,6 +128,56 @@ public class FormVehiculosActivity extends BaseActivity {
                 tvErrorGuardado.setVisibility(View.VISIBLE);
             }
         });
+    }
+
+    private void cargarModelos() {
+        llamadaModelos = ApiClient.get(this).create(ModelosApi.class).listar();
+        llamadaModelos.enqueue(new Callback<ModelosResponse>() {
+            @Override
+            public void onResponse(@NonNull Call<ModelosResponse> call,
+                                   @NonNull Response<ModelosResponse> r) {
+                if (isFinishing() || isDestroyed()) return;
+                if (!r.isSuccessful() || r.body() == null || r.body().datos == null) {
+                    tvErrorGuardado.setText("No se pudieron cargar los modelos.");
+                    tvErrorGuardado.setVisibility(View.VISIBLE);
+                    return;
+                }
+                List<Opcion> opciones = new ArrayList<>();
+                for (ModelosResponse.ModeloJson modelo : r.body().datos) {
+                    String nombre = modelo.nombre != null ? modelo.nombre : "";
+                    opciones.add(new Opcion(String.valueOf(modelo.id), modelo.id + " · " + nombre));
+                }
+                List<Opcion> todas = new ArrayList<>();
+                todas.add(new Opcion(null, "Selecciona un modelo"));
+                todas.addAll(opciones);
+                ArrayAdapter<Opcion> adapter = new ArrayAdapter<>(FormVehiculosActivity.this,
+                        android.R.layout.simple_spinner_item, todas);
+                adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                spIdModelo.setAdapter(adapter);
+                modelosCargados = true;
+                if (idModeloPendiente != null) seleccionarPorId(spIdModelo, idModeloPendiente);
+                btnGuardar.setEnabled(!esCambio || vehiculoCargado);
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<ModelosResponse> call, @NonNull Throwable t) {
+                if (call.isCanceled() || isFinishing() || isDestroyed()) return;
+                android.util.Log.e("FORM_VEHICULOS", "Fallo al cargar modelos", t);
+                tvErrorGuardado.setText("No se pudieron cargar los modelos.");
+                tvErrorGuardado.setVisibility(View.VISIBLE);
+            }
+        });
+    }
+
+    private void seleccionarPorId(Spinner spinner, String id) {
+        if (id == null || spinner.getAdapter() == null) return;
+        for (int i = 0; i < spinner.getCount(); i++) {
+            Object item = spinner.getItemAtPosition(i);
+            if (item instanceof Opcion && id.equals(((Opcion) item).id)) {
+                spinner.setSelection(i);
+                return;
+            }
+        }
     }
 
     private String valor(String s) { return s != null ? s : ""; }
@@ -136,8 +200,9 @@ public class FormVehiculosActivity extends BaseActivity {
     }
 
     private void restablecer() {
-        limpiar(etSerie, etIdModelo, etFechaFab, etPrecio, etKm, etFechaEntrada);
+        limpiar(etSerie, etFechaFab, etPrecio, etKm, etFechaEntrada);
         if (!esCambio) limpiar(etId);
+        spIdModelo.setSelection(0);
         spTipo.setSelection(0);
         spEstado.setSelection(0);
         tvErrorGuardado.setVisibility(View.GONE);
@@ -145,7 +210,7 @@ public class FormVehiculosActivity extends BaseActivity {
 
     private void guardar() {
         boolean ok = true;
-        for (EditText campo : new EditText[]{etId, etSerie, etIdModelo, etFechaFab, etPrecio, etKm, etFechaEntrada}) {
+        for (EditText campo : new EditText[]{etId, etSerie, etFechaFab, etPrecio, etKm, etFechaEntrada}) {
             ok &= requerido(campo);
         }
         if (texto(etId).length() != 6) { etId.setError("Debe tener 6 caracteres"); ok = false; }
@@ -154,8 +219,13 @@ public class FormVehiculosActivity extends BaseActivity {
 
         int idModelo = 0, km = 0;
         double precio = 0;
-        try { idModelo = Integer.parseInt(texto(etIdModelo)); }
-        catch (NumberFormatException e) { etIdModelo.setError("Debe ser un número entero"); ok = false; }
+        Object opcionModelo = spIdModelo.getSelectedItem();
+        if (opcionModelo instanceof Opcion && ((Opcion) opcionModelo).id != null) {
+            try { idModelo = Integer.parseInt(((Opcion) opcionModelo).id); }
+            catch (NumberFormatException e) { ok = false; }
+        } else {
+            ok = false;
+        }
         try { km = Integer.parseInt(texto(etKm)); }
         catch (NumberFormatException e) { etKm.setError("Debe ser un número entero"); ok = false; }
         try { precio = Double.parseDouble(texto(etPrecio).replace(",", "")); }
@@ -233,6 +303,7 @@ public class FormVehiculosActivity extends BaseActivity {
     protected void onDestroy() {
         if (llamadaActual != null) llamadaActual.cancel();
         if (llamadaCarga != null) llamadaCarga.cancel();
+        if (llamadaModelos != null) llamadaModelos.cancel();
         super.onDestroy();
     }
 }
