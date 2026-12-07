@@ -85,6 +85,7 @@
                             
 
                             <EditText android:id="@+id/etIdVehiculo" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Ej. VH0001" android:inputType="textCapCharacters" android:maxLength="6" android:maxLines="1" android:background="@drawable/bg_input" android:importantForAutofill="no" android:minHeight="46dp" android:paddingStart="13dp" android:paddingTop="10dp" android:paddingEnd="13dp" android:paddingBottom="10dp" android:textColor="@color/aa_ink" android:textColorHint="@color/aa_placeholder" android:textSize="16sp"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Se asigna autom&#225;ticamente." android:layout_marginTop="6dp" android:textColor="@color/aa_muted" android:textSize="12.5sp"/>
                             
 
                             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Número de serie (VIN)" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:textColor="@color/aa_ink_deep" android:textSize="13.5sp" android:textStyle="bold"/>

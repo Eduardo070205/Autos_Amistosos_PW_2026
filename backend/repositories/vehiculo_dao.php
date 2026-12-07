@@ -103,6 +103,30 @@ class VehiculoDAO implements VehiculoEscritura, VehiculoLectura
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /** Sugiere el siguiente ID VH#### según el mayor ya registrado. */
+    public function sugerirIdVehiculo(): ?string
+    {
+        $ids = $this->conexion->query(
+            "SELECT ID_Vehiculo FROM vehiculos WHERE ID_Vehiculo REGEXP '^VH[0-9]{4}$'"
+        )->fetchAll(PDO::FETCH_COLUMN);
+        $ocupados = array_fill_keys(array_map('strtoupper', $ids), true);
+        $mayor = 0;
+        foreach ($ids as $id) {
+            $mayor = max($mayor, (int) substr(strtoupper($id), 2));
+        }
+
+        // Mantener la secuencia creciente y, al llegar al límite, aprovechar un hueco.
+        for ($numero = $mayor + 1; $numero <= 9999; $numero++) {
+            $candidato = sprintf('VH%04d', $numero);
+            if (!isset($ocupados[$candidato])) return $candidato;
+        }
+        for ($numero = 1; $numero <= $mayor; $numero++) {
+            $candidato = sprintf('VH%04d', $numero);
+            if (!isset($ocupados[$candidato])) return $candidato;
+        }
+        return null;
+    }
+
     public function consultarVehiculoID(string $idVehiculo, bool $bloquear = false)
     {
         $sql = 'SELECT * FROM vehiculos WHERE ID_Vehiculo = ?';

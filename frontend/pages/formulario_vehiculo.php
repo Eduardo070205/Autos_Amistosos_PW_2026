@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/../../backend/scripts/usuarios/exigir_acceso_web.php';
+require_once __DIR__ . '/../../backend/repositories/vehiculo_dao.php';
 $pdo = exigirAccesoWeb(['Administrador', 'Empleado']);
 session_start();
 
@@ -49,6 +50,20 @@ if ($editar) {
             error_log('Error al consultar vehículo: ' . $e->getMessage());
             $errorGuardado = 'No se pudo consultar el vehículo. Intenta de nuevo.';
         }
+    }
+}
+$idVehiculoSugerido = null;
+if (!$editar) {
+    try {
+        $idVehiculoSugerido = (new VehiculoDAO($pdo))->sugerirIdVehiculo();
+        if ($idVehiculoSugerido === null) {
+            $errorGuardado = 'Se agotaron los IDs automáticos de vehículo (VH0001 a VH9999).';
+            $disponible = false;
+        }
+    } catch (PDOException $e) {
+        error_log('Error al sugerir ID de vehículo: ' . $e->getMessage());
+        $errorGuardado = 'No se pudo generar el ID del vehículo. Intenta de nuevo.';
+        $disponible = false;
     }
 }
 $titulo = $editar ? 'Editar vehículo' : 'Agregar vehículo';
@@ -119,7 +134,8 @@ function escaparVehiculo($valor): string
                             <div class="model-grid">
                                 <div class="model-field">
                                     <label for="id_vehiculo" class="form-label">ID del vehículo</label>
-                                    <input id="id_vehiculo" name="id_vehiculo" class="form-control" type="text" minlength="6" maxlength="6" placeholder="Ej. VH0001" required <?= $editar ? 'readonly' : '' ?> value="<?= escaparVehiculo($datos['id_vehiculo'] ?? '') ?>">
+                                    <input id="id_vehiculo" name="id_vehiculo" class="form-control" type="text" minlength="6" maxlength="6" readonly required value="<?= escaparVehiculo($editar ? ($datos['id_vehiculo'] ?? '') : ($idVehiculoSugerido ?? '')) ?>">
+                                    <?php if (!$editar): ?><small>Se asigna autom&aacute;ticamente.</small><?php endif; ?>
                                 </div>
                                 <div class="model-field">
                                     <label for="numero_serie" class="form-label">Número de serie (VIN)</label>
