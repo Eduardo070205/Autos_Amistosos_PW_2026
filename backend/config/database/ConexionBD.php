@@ -20,7 +20,7 @@ final class ConexionBD
         $puerto = getenv('DB_PORT') ?: '3306';
         $baseDatos = getenv('DB_NAME') ?: 'b2aetjdgz6zez1ngnh7n';
         $usuario = getenv('DB_USER') ?: 'uw1w3gtc6rm4wh78';
-        $contrasena = getenv('DB_PASSWORD') ?: 'uw1w3gtc6rm4wh78';
+        $contrasena = getenv('DB_PASSWORD') ?: 'ttyxRyvHHvcrUpGDP009';
 
         $this->pdo = new PDO(
             "mysql:host={$host};port={$puerto};dbname={$baseDatos};charset=utf8mb4",

@@ -2,9 +2,6 @@ Options -MultiViews
 Options -Indexes
 RewriteEngine On
 
-# El proyecto se sirve desde /proyecto_final_beta en XAMPP.
-RewriteBase /proyecto_final_beta/
-
 # Conserva archivos y directorios existentes (CSS, JS, imágenes, API y scripts).
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
