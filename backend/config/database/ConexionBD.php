@@ -9,11 +9,18 @@ final class ConexionBD
 
     private function __construct()
     {
-        $host = getenv('DB_HOST') ?: 'localhost';
+        
+        //$host = getenv('DB_HOST') ?: 'localhost';
+        //$puerto = getenv('DB_PORT') ?: '3306';
+        //$baseDatos = getenv('DB_NAME') ?: 'autos_amistosos';
+        //$usuario = getenv('DB_USER') ?: 'eduardo';
+        //$contrasena = getenv('DB_PASSWORD') ?: 'Eduardo10';
+
+        $host = getenv('DB_HOST') ?: 'b2aetjdgz6zez1ngnh7n-mysql.services.clever-cloud.com';
         $puerto = getenv('DB_PORT') ?: '3306';
-        $baseDatos = getenv('DB_NAME') ?: 'autos_amistosos';
-        $usuario = getenv('DB_USER') ?: 'eduardo';
-        $contrasena = getenv('DB_PASSWORD') ?: 'Eduardo10';
+        $baseDatos = getenv('DB_NAME') ?: 'b2aetjdgz6zez1ngnh7n';
+        $usuario = getenv('DB_USER') ?: 'uw1w3gtc6rm4wh78';
+        $contrasena = getenv('DB_PASSWORD') ?: 'uw1w3gtc6rm4wh78';
 
         $this->pdo = new PDO(
             "mysql:host={$host};port={$puerto};dbname={$baseDatos};charset=utf8mb4",
