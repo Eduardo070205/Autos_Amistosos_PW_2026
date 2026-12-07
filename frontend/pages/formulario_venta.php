@@ -168,7 +168,7 @@ function escaparVenta(string $valor): string
                                 <div class="model-grid">
                                     <div class="model-field">
                                         <label for="venta-fecha">Fecha de venta</label>
-                                        <input id="venta-fecha" name="fecha_venta" type="date" min="1000-01-01" max="9999-12-31" value="<?= escaparVenta($datos['fecha_venta'] ?? '') ?>" required>
+                                        <input id="venta-fecha" name="fecha_venta" type="date" min="1000-01-01" max="<?= date('Y-m-d') ?>" value="<?= escaparVenta($datos['fecha_venta'] ?? '') ?>" required>
                                     </div>
                                     <div class="model-field">
                                         <label for="venta-empleado">Empleado</label>

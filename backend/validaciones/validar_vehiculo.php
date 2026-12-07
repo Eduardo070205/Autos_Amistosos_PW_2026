@@ -56,6 +56,13 @@ function validarVehiculo(array $datos): array
         }
     }
 
+    $fechaActual = date('Y-m-d');
+    foreach (['fecha_fabricacion', 'fecha_entrada'] as $campo) {
+        if (!isset($errores[$campo]) && $valores[$campo] > $fechaActual) {
+            $errores[$campo] = 'La fecha no puede ser posterior a la fecha actual.';
+        }
+    }
+
     // En formato YYYY-MM-DD, la comparacion de texto respeta el orden de las fechas.
     if (!isset($errores['fecha_fabricacion']) && !isset($errores['fecha_entrada'])
         && $valores['fecha_entrada'] < $valores['fecha_fabricacion']) {

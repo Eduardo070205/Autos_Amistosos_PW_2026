@@ -53,6 +53,7 @@ if (isset($_SESSION['formulario_modelo']) && $_SESSION['formulario_modelo']['id'
     unset($_SESSION['formulario_modelo']);
 }
 $titulo = $modo === 'alta' ? 'Agregar modelo' : ($modo === 'cambio' ? 'Modificar modelo' : 'Eliminar modelo');
+$anioModeloMaximo = (int) date('Y') + 1;
 // El action del formulario apunta al procesador PHP correspondiente al modo.
 $procesador = $modo === 'alta' ? 'modelos_altas_procesar.php' : ($modo === 'cambio' ? 'modelos_cambios_procesar.php' : 'modelos_bajas_procesar.php');
 // Escapar al imprimir evita interpretar texto guardado como etiquetas HTML.
@@ -113,7 +114,7 @@ function escapar($valor): string {
                             <div class="model-grid d-grid">
                                 <div class="model-field"><label for="nombre_modelo" class="form-label">Nombre del modelo</label><input id="nombre_modelo" name="nombre_modelo" type="text" maxlength="40" placeholder="Ej. Corolla" required class="form-control" value="<?= escapar($datos['nombre_modelo'] ?? '') ?>"></div>
                                 <div class="model-field"><label for="fabricante" class="form-label">Fabricante</label><input id="fabricante" name="fabricante" type="text" maxlength="30" placeholder="Ej. Toyota" required class="form-control" value="<?= escapar($datos['fabricante'] ?? '') ?>"></div>
-                                <div class="model-field"><label for="anio" class="form-label">Año del modelo</label><input id="anio" name="anio" type="number" min="1" max="32767" step="1" placeholder="Ej. 2026" required class="form-control" value="<?= escapar($datos['anio'] ?? '') ?>"></div>
+                                <div class="model-field"><label for="anio" class="form-label">Año del modelo</label><input id="anio" name="anio" type="number" min="1900" max="<?= $anioModeloMaximo ?>" step="1" placeholder="Ej. 2026" required class="form-control" value="<?= escapar($datos['anio'] ?? '') ?>"></div>
                                 <div class="model-field"><label for="pais" class="form-label">País de fabricación</label><input id="pais" name="pais" type="text" maxlength="30" placeholder="Ej. México" required class="form-control" value="<?= escapar($datos['pais'] ?? '') ?>"></div>
                             </div>
                         </fieldset>

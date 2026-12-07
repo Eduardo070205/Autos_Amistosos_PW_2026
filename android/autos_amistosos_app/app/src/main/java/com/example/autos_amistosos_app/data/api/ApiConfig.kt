@@ -7,5 +7,5 @@ object ApiConfig {
     // PRODUCCIÓN: siempre https://tudominio.com/
     // Cambia "AutosAmistosos" por la carpeta de tu proyecto web dentro de htdocs/www.
     const val BASE_URL: String =
-        "http://10.0.2.2//proyecto_final_beta/" //public static final String BASE_URL = "http://192.168.0.10/proyecto_final_beta/";
+        "https://app-56a90a19-f49c-4aba-9324-6100ce9f988a.cleverapps.io/" //public static final String BASE_URL = "http://192.168.0.10/proyecto_final_beta/";
 }

@@ -21,9 +21,10 @@ function validarModelo(array $datos): array
         }
     }
 
-    // Rangos positivos compatibles con SMALLINT y TINYINT con signo.
+    // El año del modelo debe estar en un rango razonable.
+    $anioMaximo = (int) date('Y') + 1;
     $enteros = [
-        'anio' => [1, 32767],
+        'anio' => [1900, $anioMaximo],
         'cilindros' => [0, 127],
         'puertas' => [1, 127],
         'pasajeros' => [1, 127],

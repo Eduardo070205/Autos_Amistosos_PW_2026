@@ -67,6 +67,7 @@ if (!$editar) {
     }
 }
 $titulo = $editar ? 'Editar vehículo' : 'Agregar vehículo';
+$fechaActual = date('Y-m-d');
 $procesador = $editar ? 'vehiculos_cambios_procesar.php' : 'vehiculos_altas_procesar.php';
 
 // Cargar el catálogo para que el usuario seleccione un modelo existente.
@@ -155,7 +156,7 @@ function escaparVehiculo($valor): string
                                 </div>
                                 <div class="model-field">
                                     <label for="fecha_fabricacion" class="form-label">Fecha de fabricación</label>
-                                    <input id="fecha_fabricacion" name="fecha_fabricacion" class="form-control" type="date" required value="<?= escaparVehiculo($datos['fecha_fabricacion'] ?? '') ?>">
+                                    <input id="fecha_fabricacion" name="fecha_fabricacion" class="form-control" type="date" max="<?= $fechaActual ?>" required value="<?= escaparVehiculo($datos['fecha_fabricacion'] ?? '') ?>">
                                 </div>
                             </div>
                         </fieldset>
@@ -172,7 +173,7 @@ function escaparVehiculo($valor): string
                                 </div>
                                 <div class="model-field">
                                     <label for="fecha_entrada" class="form-label">Fecha de entrada</label>
-                                    <input id="fecha_entrada" name="fecha_entrada" class="form-control" type="date" required value="<?= escaparVehiculo($datos['fecha_entrada'] ?? '') ?>">
+                                    <input id="fecha_entrada" name="fecha_entrada" class="form-control" type="date" max="<?= $fechaActual ?>" required value="<?= escaparVehiculo($datos['fecha_entrada'] ?? '') ?>">
                                 </div>
                                 <div class="model-field">
                                     <label for="tipo" class="form-label">Tipo</label>

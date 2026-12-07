@@ -87,10 +87,10 @@ if (!in_array($rol, ['Administrador', 'Empleado'], true)) {
                     </div>
                     <div style="display:flex; gap:10px; flex-wrap:wrap;">
 
-                        <button class="btn btn-primary">
+                        <a class="btn btn-primary" href="formulario_venta.php">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
                             Registrar venta
-                        </button>
+                        </a>
                     </div>
                 </div>
 

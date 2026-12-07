@@ -17,6 +17,10 @@ function validarVenta(array $datos): array
         $errores['fecha_venta'] = 'Ingresa una fecha real en formato AAAA-MM-DD, con año entre 1000 y 9999.';
     }
 
+    if (!isset($errores['fecha_venta']) && $valores['fecha_venta'] > date('Y-m-d')) {
+        $errores['fecha_venta'] = 'La fecha de venta no puede ser posterior a la fecha actual.';
+    }
+
     // Validar DECIMAL(10,2) sin convertir el importe a float.
     if (!preg_match('/\A[0-9]{1,8}(?:\.[0-9]{1,2})?\z/', $valores['precio_final'])) {
         $errores['precio_final'] = 'Ingresa un precio entre 0 y 99999999.99, con hasta dos decimales y sin separadores de miles.';
