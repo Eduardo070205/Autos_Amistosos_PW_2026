@@ -5,6 +5,7 @@ require_once __DIR__ . '/../../services/jwt_servicio.php';
 require_once __DIR__ . '/../../repositories/usuario_dao.php';
 require_once __DIR__ . '/../../factories/FabricaServicios.php';
 require_once __DIR__ . '/../../validaciones/validar_recaptcha.php';
+require_once __DIR__ . '/../../../frontend/pages/url_base.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
@@ -37,7 +38,7 @@ try {
 
         $cookieEnviada = setcookie('autos_access_token', $token, [
             'expires' => time() + JWT_DURACION_SEGUNDOS,
-            'path' => '/proyecto_final_beta/',
+            'path' => obtenerBaseAplicacion(),
             'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
             'httponly' => true,
             'samesite' => 'Lax',
